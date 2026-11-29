@@ -541,4 +541,302 @@
   }
 
   .color-swatch {
-    width: 
+    width: 220px;
+    height: 220px;
+    border-radius: 40px;
+    border: 6px solid #E2E8F0;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Celebration Overlay */
+  .celebration-box {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    background: #FFFBEB;
+    padding: 30px 24px;
+    border-radius: 32px;
+    border: 5px solid #FBBF24;
+    box-shadow: 0 10px 0 #D97706;
+    max-width: 440px;
+    width: 100%;
+  }
+
+  .celebration-trophy {
+    font-size: 5.5rem;
+    animation: bounce 0.7s infinite alternate;
+  }
+
+  .celebration-text {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #D97706;
+  }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-14px); }
+  }
+
+  .celebration-btns {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+  }
+
+  /* MATCHING GAME STAGE */
+  .game-stage {
+    position: fixed;
+    inset: 0;
+    background: #FFF9EB;
+    z-index: 300;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .game-header {
+    position: absolute;
+    top: 18px;
+    width: 100%;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .game-prompt-word {
+    background: #FFF;
+    border: 5px solid #EF4444;
+    box-shadow: 0 8px 0 #B91C1C;
+    border-radius: 28px;
+    padding: 16px 34px;
+    font-size: clamp(2.2rem, 8vw, 3.8rem);
+    font-weight: 900;
+    color: #EF4444;
+    margin-bottom: 26px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .game-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 440px;
+    width: 100%;
+  }
+
+  .game-option-card {
+    background: #FFF;
+    border: 5px solid #38BDF8;
+    box-shadow: 0 7px 0 #0284C7;
+    border-radius: 28px;
+    height: 155px;
+    display: grid;
+    place-items: center;
+    font-size: 5.2rem;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+
+  .game-option-card:active {
+    transform: translateY(5px);
+    box-shadow: none;
+  }
+
+  .game-option-card.correct {
+    border-color: #10B981;
+    box-shadow: 0 7px 0 #047857;
+    background: #ECFDF5;
+    transform: scale(1.05);
+  }
+
+  .game-option-card.wrong {
+    border-color: #EF4444;
+    box-shadow: 0 7px 0 #B91C1C;
+    background: #FEF2F2;
+    animation: shake 0.35s;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Welcome & Child Name Selection Modal -->
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-card">
+    <div style="font-size: 3.5rem; margin-bottom: 6px;">🎈🌟🚀</div>
+    <div class="welcome-title" id="welcomeTitle">بطاقات غلين دومان</div>
+    <div class="welcome-sub" id="welcomeSub">اختر البطل الذي سيلعب ويتعلم معنا اليوم:</div>
+    
+    <div class="child-choices">
+      <button class="choice-btn" id="btnTaha" onclick="selectChildPreset('taha')">
+        <span style="font-size:2.4rem;">👦🏻</span>
+        <span id="lblTaha">طَهَ</span>
+      </button>
+      <button class="choice-btn" id="btnOmran" onclick="selectChildPreset('omran')">
+        <span style="font-size:2.4rem;">🧒🏻</span>
+        <span id="lblOmran">عِمْرَانْ</span>
+      </button>
+    </div>
+
+    <button class="both-btn selected" id="btnBoth" onclick="selectChildPreset('both')">
+      👦🏻🧒🏻 طَهَ وَ عِمْرَانْ معاً
+    </button>
+
+    <div class="custom-name-box">
+      <input type="text" id="customChildInput" placeholder="أو اكتب اسم الطفل هنا..." oninput="onCustomNameInput(this.value)">
+    </div>
+
+    <button class="start-journey-btn" id="startJourneyBtn" onclick="startJourney()">
+      🎉 ابدأ الرحلة الممتعة!
+    </button>
+  </div>
+</div>
+
+<!-- Top Header -->
+<header>
+  <div class="logo">
+    <div class="logo-badge">أ ب</div>
+    <span>Glenn domaine</span>
+  </div>
+  <div class="controls-bar">
+    <button class="child-pill" id="activeChildBadge" onclick="openChildSelector()">👦🏻 طَهَ وَ عِمْرَانْ ▾</button>
+    <button class="lang-btn active" onclick="setLang('ar', this)">عربي</button>
+    <button class="lang-btn" onclick="setLang('fr', this)">FR</button>
+    <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Greeting Banner -->
+  <div class="banner-greeting">
+    <h2 id="greetingBannerText">هَيَّا يَا أَبْطَالْ! لِنَبْدَأْ رِحْلَتَنَا الْمُمْتِعَةَ مَعَ طَهَ وَ عِمْرَانْ!</h2>
+    <button class="speak-greet-btn" id="speakGreetBtn" onclick="speakMotivation()">🔊 شجّعنا!</button>
+  </div>
+
+  <!-- Domains View -->
+  <div id="domainsView" class="domains-grid"></div>
+
+  <!-- Subsets View -->
+  <div id="subsetsView" class="subsets-view">
+    <div class="top-nav-row">
+      <button class="back-btn" id="backToDomainsBtn" onclick="showDomains()">🔙 كل المجالات</button>
+      <div class="domain-header-pill" id="selectedDomainTitle"></div>
+    </div>
+    <div id="subsetsList" class="subsets-grid"></div>
+  </div>
+</div>
+
+<!-- Flashcard Stage -->
+<div class="flashcard-stage" id="flashcardStage">
+  <button class="close-stage" onclick="closeFlashcards()">✕</button>
+  <div class="progress-dots" id="progressDots"></div>
+
+  <div class="doman-word" id="domanWord"></div>
+
+  <div class="doman-visual" id="domanVisual">
+    <div class="doman-visual-box" id="domanVisualContent"></div>
+  </div>
+
+  <div class="celebration-box" id="flashcardCelebration">
+    <div class="celebration-trophy">🏆🎉</div>
+    <div class="celebration-text" id="celebrationMsg">أحسنت يا بطل!</div>
+    <div class="celebration-btns">
+      <button class="play-cards-btn" id="replayCardsBtn" style="flex:1;" onclick="replayFlashcards()">🔄 إعادة</button>
+      <button class="play-game-btn" id="startGameCelebBtn" style="flex:1;" onclick="startGameFromCelebration()">🎮 لعبة الربط</button>
+    </div>
+  </div>
+</div>
+
+<!-- Matching Game Stage -->
+<div class="game-stage" id="gameStage">
+  <div class="game-header">
+    <button class="back-btn" id="exitGameBtn" onclick="closeGame()">✕ خروج</button>
+    <div id="gameScoreBadge" style="background:#FFF; border:3px solid #F59E0B; padding:6px 16px; border-radius:16px; font-weight:900; font-size:1.1rem; color:#D97706;">1 / 5</div>
+  </div>
+
+  <div id="gamePlayArea" style="display:flex; flex-direction:column; align-items:center; width:100%;">
+    <div id="gameQuestionHint" style="font-weight:900; font-size:1.1rem; color:#475569; margin-bottom:10px;">أين الصورة الصحيحة؟</div>
+    <div class="game-prompt-word" id="gameTargetWord" onclick="speakCurrentGameWord()">
+      <span id="gameWordText"></span>
+      <span style="font-size:1.6rem;">🔊</span>
+    </div>
+    <div class="game-options-grid" id="gameOptionsGrid"></div>
+  </div>
+
+  <div class="celebration-box" id="gameCelebration">
+    <div class="celebration-trophy">🌟🥇</div>
+    <div class="celebration-text" id="gameCelebrationMsg">ممتاز!</div>
+    <div class="celebration-btns">
+      <button class="play-game-btn" id="replayGameBtn" style="flex:1;" onclick="replayGame()">🔄 العب مجدداً</button>
+      <button class="back-btn" id="finishGameBtn" style="flex:1;" onclick="closeGame()">✅ إنهاء</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'ar';
+  let selectedChildMode = 'both';
+  let customChildName = '';
+  let preferredVoices = { ar: null, fr: null, en: null };
+
+  const childNamesByLang = {
+    taha: { ar: 'طَهَ', fr: 'Taha', en: 'Taha' },
+    omran: { ar: 'عِمْرَانْ', fr: 'Imrane', en: 'Imrane' },
+    both: { ar: 'طَهَ وَ عِمْرَانْ', fr: 'Taha et Imrane', en: 'Taha and Imrane' }
+  };
+
+  function getActiveChildDisplayName(lang) {
+    const l = lang || currentLang;
+    if (selectedChildMode === 'custom' && customChildName.trim()) {
+      return customChildName.trim();
+    }
+    return childNamesByLang[selectedChildMode][l];
+  }
+
+  const uiTranslations = {
+    ar: {
+      welcomeTitle: 'بطاقات غلين دومان',
+      welcomeSub: 'اختر البطل الذي سيلعب ويتعلم معنا اليوم:',
+      bothBtn: '👦🏻🧒🏻 طَهَ وَ عِمْرَانْ معاً',
+      customPlaceholder: 'أو اكتب اسم الطفل هنا...',
+      startBtn: '🎉 ابدأ الرحلة الممتعة!',
+      cheerBtn: '🔊 شجّعنا!',
+      allDomains: '🔙 كل المجالات',
+      cardsBtn: '🎴 البطاقات',
+      gameBtn: '🎮 لعبة الربط',
+      replayBtn: '🔄 إعادة',
+      exitBtn: '✕ خروج',
+      finishBtn: '✅ إنهاء',
+      gameHint: 'أين الصورة الصحيحة؟'
+    },
+    fr: {
+      welcomeTitle: 'Cartes Glenn Doman',
+      welcomeSub: 'Choisis le champion qui va apprendre aujourd’hui :',
+      bothBtn: '👦🏻🧒🏻 Taha et Imrane ensemble',
+      customPlaceholder: 'Ou écris le prénom de l’enfant...',
+      startBtn: '🎉 Commencer l’aventure !',
+      cheerBtn: '🔊 Encourage-nous !',
+      allDomains: '🔙 Tous les thèmes',
+      cardsBtn: '🎴 Les Cartes',
+      gameBtn: '🎮 Jeu d’association',
+      replayBtn: '🔄 Rejouer',
+      exitBtn: '✕ Quitter',
+      finishBtn: '✅ Terminer'
