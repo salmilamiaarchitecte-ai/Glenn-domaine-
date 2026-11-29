@@ -38,7 +38,6 @@
     overflow-x: hidden;
   }
 
-  /* Playful Kids Header */
   header {
     background: #FFFFFF;
     padding: 12px 16px;
@@ -115,7 +114,6 @@
     color: #B45309;
   }
 
-  /* Welcome / Child Selector Screen */
   .welcome-overlay {
     position: fixed;
     inset: 0;
@@ -221,6 +219,7 @@
     font-size: 1rem;
     font-weight: 800;
     text-align: center;
+    user-select: text;
   }
 
   .start-journey-btn {
@@ -243,7 +242,6 @@
     box-shadow: 0 2px 0 #C2410C;
   }
 
-  /* Main Container */
   .container {
     max-width: 920px;
     margin: 0 auto;
@@ -288,7 +286,6 @@
     box-shadow: none;
   }
 
-  /* Joyful Colorful Domain Boxes */
   .domains-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -338,7 +335,6 @@
     text-shadow: 0 2px 0 rgba(0,0,0,0.18);
   }
 
-  /* Subsets View */
   .subsets-view {
     display: none;
   }
@@ -465,7 +461,6 @@
     box-shadow: none;
   }
 
-  /* GLENN DOMAN FLASHCARD PLAYER */
   .flashcard-stage {
     position: fixed;
     inset: 0;
@@ -552,7 +547,6 @@
     100% { transform: scale(1); opacity: 1; }
   }
 
-  /* Celebration Overlay */
   .celebration-box {
     display: none;
     flex-direction: column;
@@ -590,7 +584,6 @@
     width: 100%;
   }
 
-  /* MATCHING GAME STAGE */
   .game-stage {
     position: fixed;
     inset: 0;
@@ -678,7 +671,6 @@
 </head>
 <body>
 
-<!-- Welcome & Child Name Selection Modal -->
 <div class="welcome-overlay" id="welcomeOverlay">
   <div class="welcome-card">
     <div style="font-size: 3.5rem; margin-bottom: 6px;">🎈🌟🚀</div>
@@ -686,17 +678,17 @@
     <div class="welcome-sub" id="welcomeSub">اختر البطل الذي سيلعب ويتعلم معنا اليوم:</div>
     
     <div class="child-choices">
-      <button class="choice-btn" id="btnTaha" onclick="selectChildPreset('taha')">
+      <button type="button" class="choice-btn" id="btnTaha" onclick="selectChildPreset('taha')">
         <span style="font-size:2.4rem;">👦🏻</span>
         <span id="lblTaha">طَهَ</span>
       </button>
-      <button class="choice-btn" id="btnOmran" onclick="selectChildPreset('omran')">
+      <button type="button" class="choice-btn" id="btnOmran" onclick="selectChildPreset('omran')">
         <span style="font-size:2.4rem;">🧒🏻</span>
         <span id="lblOmran">عِمْرَانْ</span>
       </button>
     </div>
 
-    <button class="both-btn selected" id="btnBoth" onclick="selectChildPreset('both')">
+    <button type="button" class="both-btn selected" id="btnBoth" onclick="selectChildPreset('both')">
       👦🏻🧒🏻 طَهَ وَ عِمْرَانْ معاً
     </button>
 
@@ -704,49 +696,44 @@
       <input type="text" id="customChildInput" placeholder="أو اكتب اسم الطفل هنا..." oninput="onCustomNameInput(this.value)">
     </div>
 
-    <button class="start-journey-btn" id="startJourneyBtn" onclick="startJourney()">
+    <button type="button" class="start-journey-btn" id="startJourneyBtn" onclick="startJourney()">
       🎉 ابدأ الرحلة الممتعة!
     </button>
   </div>
 </div>
 
-<!-- Top Header -->
 <header>
   <div class="logo">
     <div class="logo-badge">أ ب</div>
     <span>Glenn domaine</span>
   </div>
   <div class="controls-bar">
-    <button class="child-pill" id="activeChildBadge" onclick="openChildSelector()">👦🏻 طَهَ وَ عِمْرَانْ ▾</button>
-    <button class="lang-btn active" onclick="setLang('ar', this)">عربي</button>
-    <button class="lang-btn" onclick="setLang('fr', this)">FR</button>
-    <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+    <button type="button" class="child-pill" id="activeChildBadge" onclick="openChildSelector()">👦🏻 طَهَ وَ عِمْرَانْ ▾</button>
+    <button type="button" class="lang-btn active" onclick="setLang('ar', this)">عربي</button>
+    <button type="button" class="lang-btn" onclick="setLang('fr', this)">FR</button>
+    <button type="button" class="lang-btn" onclick="setLang('en', this)">EN</button>
   </div>
 </header>
 
 <div class="container">
-  <!-- Greeting Banner -->
   <div class="banner-greeting">
     <h2 id="greetingBannerText">هَيَّا يَا أَبْطَالْ! لِنَبْدَأْ رِحْلَتَنَا الْمُمْتِعَةَ مَعَ طَهَ وَ عِمْرَانْ!</h2>
-    <button class="speak-greet-btn" id="speakGreetBtn" onclick="speakMotivation()">🔊 شجّعنا!</button>
+    <button type="button" class="speak-greet-btn" id="speakGreetBtn" onclick="speakMotivation()">🔊 شجّعنا!</button>
   </div>
 
-  <!-- Domains View -->
   <div id="domainsView" class="domains-grid"></div>
 
-  <!-- Subsets View -->
   <div id="subsetsView" class="subsets-view">
     <div class="top-nav-row">
-      <button class="back-btn" id="backToDomainsBtn" onclick="showDomains()">🔙 كل المجالات</button>
+      <button type="button" class="back-btn" id="backToDomainsBtn" onclick="showDomains()">🔙 كل المجالات</button>
       <div class="domain-header-pill" id="selectedDomainTitle"></div>
     </div>
     <div id="subsetsList" class="subsets-grid"></div>
   </div>
 </div>
 
-<!-- Flashcard Stage -->
 <div class="flashcard-stage" id="flashcardStage">
-  <button class="close-stage" onclick="closeFlashcards()">✕</button>
+  <button type="button" class="close-stage" onclick="closeFlashcards()">✕</button>
   <div class="progress-dots" id="progressDots"></div>
 
   <div class="doman-word" id="domanWord"></div>
@@ -759,16 +746,15 @@
     <div class="celebration-trophy">🏆🎉</div>
     <div class="celebration-text" id="celebrationMsg">أحسنت يا بطل!</div>
     <div class="celebration-btns">
-      <button class="play-cards-btn" id="replayCardsBtn" style="flex:1;" onclick="replayFlashcards()">🔄 إعادة</button>
-      <button class="play-game-btn" id="startGameCelebBtn" style="flex:1;" onclick="startGameFromCelebration()">🎮 لعبة الربط</button>
+      <button type="button" class="play-cards-btn" id="replayCardsBtn" style="flex:1;" onclick="replayFlashcards()">🔄 إعادة</button>
+      <button type="button" class="play-game-btn" id="startGameCelebBtn" style="flex:1;" onclick="startGameFromCelebration()">🎮 لعبة الربط</button>
     </div>
   </div>
 </div>
 
-<!-- Matching Game Stage -->
 <div class="game-stage" id="gameStage">
   <div class="game-header">
-    <button class="back-btn" id="exitGameBtn" onclick="closeGame()">✕ خروج</button>
+    <button type="button" class="back-btn" id="exitGameBtn" onclick="closeGame()">✕ خروج</button>
     <div id="gameScoreBadge" style="background:#FFF; border:3px solid #F59E0B; padding:6px 16px; border-radius:16px; font-weight:900; font-size:1.1rem; color:#D97706;">1 / 5</div>
   </div>
 
@@ -785,33 +771,34 @@
     <div class="celebration-trophy">🌟🥇</div>
     <div class="celebration-text" id="gameCelebrationMsg">ممتاز!</div>
     <div class="celebration-btns">
-      <button class="play-game-btn" id="replayGameBtn" style="flex:1;" onclick="replayGame()">🔄 العب مجدداً</button>
-      <button class="back-btn" id="finishGameBtn" style="flex:1;" onclick="closeGame()">✅ إنهاء</button>
+      <button type="button" class="play-game-btn" id="replayGameBtn" style="flex:1;" onclick="replayGame()">🔄 العب مجدداً</button>
+      <button type="button" class="back-btn" id="finishGameBtn" style="flex:1;" onclick="closeGame()">✅ إنهاء</button>
     </div>
   </div>
 </div>
 
 <script>
-  let currentLang = 'ar';
-  let selectedChildMode = 'both';
-  let customChildName = '';
-  let preferredVoices = { ar: null, fr: null, en: null };
+  var currentLang = 'ar';
+  var selectedChildMode = 'both';
+  var customChildName = '';
+  var preferredVoices = { ar: null, fr: null, en: null };
+  var audioCtx = null;
 
-  const childNamesByLang = {
+  var childNamesByLang = {
     taha: { ar: 'طَهَ', fr: 'Taha', en: 'Taha' },
     omran: { ar: 'عِمْرَانْ', fr: 'Imrane', en: 'Imrane' },
     both: { ar: 'طَهَ وَ عِمْرَانْ', fr: 'Taha et Imrane', en: 'Taha and Imrane' }
   };
 
   function getActiveChildDisplayName(lang) {
-    const l = lang || currentLang;
+    var l = lang || currentLang;
     if (selectedChildMode === 'custom' && customChildName.trim()) {
       return customChildName.trim();
     }
     return childNamesByLang[selectedChildMode][l];
   }
 
-  const uiTranslations = {
+  var uiTranslations = {
     ar: {
       welcomeTitle: 'بطاقات غلين دومان',
       welcomeSub: 'اختر البطل الذي سيلعب ويتعلم معنا اليوم:',
@@ -839,4 +826,1002 @@
       gameBtn: '🎮 Jeu d’association',
       replayBtn: '🔄 Rejouer',
       exitBtn: '✕ Quitter',
-      finishBtn: '✅ Terminer'
+      finishBtn: '✅ Terminer',
+      gameHint: 'Où est la bonne image ?'
+    },
+    en: {
+      welcomeTitle: 'Glenn Doman Cards',
+      welcomeSub: 'Choose the hero who will learn and play today:',
+      bothBtn: '👦🏻🧒🏻 Taha and Imrane together',
+      customPlaceholder: 'Or type the child’s name...',
+      startBtn: '🎉 Start the Fun Journey!',
+      cheerBtn: '🔊 Cheer us on!',
+      allDomains: '🔙 All Categories',
+      cardsBtn: '🎴 Flashcards',
+      gameBtn: '🎮 Matching Game',
+      replayBtn: '🔄 Replay',
+      exitBtn: '✕ Exit',
+      finishBtn: '✅ Finish',
+      gameHint: 'Where is the matching picture?'
+    }
+  };
+
+  function getAudioContext() {
+    try {
+      if (!audioCtx) {
+        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function playCheerfulChime(type) {
+    try {
+      var ctx = getAudioContext();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+
+      if (type === 'start') {
+        var notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach(function(freq, i) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.11);
+          gain.gain.setValueAtTime(0.22, now + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.11);
+          osc.stop(now + i * 0.11 + 0.36);
+        });
+      } else if (type === 'success') {
+        [659.25, 880].forEach(function(freq, i) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+          gain.gain.setValueAtTime(0.25, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.42);
+        });
+      } else if (type === 'celebration') {
+        var melody = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+        var times = [0, 0.12, 0.24, 0.38, 0.54, 0.68];
+        melody.forEach(function(freq, i) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + times[i]);
+          gain.gain.setValueAtTime(0.25, now + times[i]);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + times[i] + 0.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + times[i]);
+          osc.stop(now + times[i] + 0.42);
+        });
+      } else if (type === 'gentle_try') {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.linearRampToValueAtTime(240, now + 0.22);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      }
+    } catch (e) {}
+  }
+
+  function loadBestVoices() {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      var voices = window.speechSynthesis.getVoices();
+      if (!voices || !voices.length) return;
+
+      var arVoices = voices.filter(function(v) { return v.lang.indexOf('ar') === 0; });
+      preferredVoices.ar =
+        arVoices.find(function(v) { return /Google|Natural|Hoda|Salma|Laila|Mariam|Zariyah|Fatima/i.test(v.name); }) ||
+        arVoices[0] || null;
+
+      var frVoices = voices.filter(function(v) { return v.lang.indexOf('fr') === 0; });
+      preferredVoices.fr =
+        frVoices.find(function(v) { return /Google|Natural|Denise|Amelie|Julie|Celine|Henri/i.test(v.name); }) ||
+        frVoices[0] || null;
+
+      var enVoices = voices.filter(function(v) { return v.lang.indexOf('en') === 0; });
+      preferredVoices.en =
+        enVoices.find(function(v) { return /Google|Natural|Samantha|Aria|Jenny|Emma|Libby/i.test(v.name); }) ||
+        enVoices[0] || null;
+    } catch (e) {}
+  }
+
+  if ('speechSynthesis' in window) {
+    loadBestVoices();
+    window.speechSynthesis.onvoiceschanged = loadBestVoices;
+  }
+
+  function speakLivelyPhrases(segments, langOverride) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      var lang = langOverride || currentLang;
+
+      segments.forEach(function(seg) {
+        var utter = new SpeechSynthesisUtterance(seg.text);
+        if (lang === 'ar') {
+          utter.lang = 'ar-SA';
+          if (preferredVoices.ar) utter.voice = preferredVoices.ar;
+        } else if (lang === 'fr') {
+          utter.lang = 'fr-FR';
+          if (preferredVoices.fr) utter.voice = preferredVoices.fr;
+        } else {
+          utter.lang = 'en-US';
+          if (preferredVoices.en) utter.voice = preferredVoices.en;
+        }
+        utter.rate = seg.rate || 0.96;
+        utter.pitch = seg.pitch || 1.18;
+        window.speechSynthesis.speak(utter);
+      });
+    } catch (e) {}
+  }
+
+  function speakWordClear(text, langOverride) {
+    speakLivelyPhrases([{ text: text, rate: 0.92, pitch: 1.15 }], langOverride);
+  }
+
+  var domainsData = [
+    {
+      id: 'colors',
+      icon: '🎨',
+      bg: '#FF595E',
+      shadow: '#C92A2A',
+      title: { ar: 'الألوان الجميلة', fr: 'Les Couleurs', en: 'Colors' },
+      subsets: [
+        {
+          name: { ar: 'المجموعة 1: الألوان الأساسية', fr: 'Groupe 1 : Couleurs de base', en: 'Set 1: Primary Colors' },
+          items: [
+            { ar: 'أَحْمَر', fr: 'Rouge', en: 'Red', color: '#E71D36' },
+            { ar: 'أَزْرَق', fr: 'Bleu', en: 'Blue', color: '#2563EB' },
+            { ar: 'أَصْفَر', fr: 'Jaune', en: 'Yellow', color: '#FACC15' },
+            { ar: 'أَخْضَر', fr: 'Vert', en: 'Green', color: '#16A34A' },
+            { ar: 'أَبْيَض', fr: 'Blanc', en: 'White', color: '#FFFFFF' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 2: ألوان زاهية', fr: 'Groupe 2 : Couleurs vives', en: 'Set 2: Bright Colors' },
+          items: [
+            { ar: 'بُرْتُقَالِي', fr: 'Orange', en: 'Orange', color: '#F97316' },
+            { ar: 'بَنَفْسَجِي', fr: 'Violet', en: 'Purple', color: '#9333EA' },
+            { ar: 'وَرْدِي', fr: 'Rose', en: 'Pink', color: '#F472B6' },
+            { ar: 'بُنِّي', fr: 'Marron', en: 'Brown', color: '#78350F' },
+            { ar: 'أَسْوَد', fr: 'Noir', en: 'Black', color: '#111827' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 3: درجات الألوان', fr: 'Groupe 3 : Nuances', en: 'Set 3: Shades' },
+          items: [
+            { ar: 'رَمَادِي', fr: 'Gris', en: 'Grey', color: '#9CA3AF' },
+            { ar: 'ذَهَبِي', fr: 'Doré', en: 'Gold', color: '#EAB308' },
+            { ar: 'فِضِّي', fr: 'Argenté', en: 'Silver', color: '#D1D5DB' },
+            { ar: 'سَمَاوِي', fr: 'Bleu ciel', en: 'Sky blue', color: '#38BDF8' },
+            { ar: 'فَيْرُوزِي', fr: 'Turquoise', en: 'Turquoise', color: '#14B8A6' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 4: ألوان الطبيعة', fr: 'Groupe 4 : Nature', en: 'Set 4: Nature Colors' },
+          items: [
+            { ar: 'زَيْتُونِي', fr: 'Olive', en: 'Olive', color: '#65A30D' },
+            { ar: 'كُحْلِي', fr: 'Bleu marine', en: 'Navy', color: '#1E3A8A' },
+            { ar: 'عَسَلِي', fr: 'Miel', en: 'Amber', color: '#D97706' },
+            { ar: 'بِيج', fr: 'Beige', en: 'Beige', color: '#E6D5B8' },
+            { ar: 'أَرْجُوَانِي', fr: 'Pourpre', en: 'Magenta', color: '#DB2777' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'transport',
+      icon: '🚂',
+      bg: '#FF924C',
+      shadow: '#D95D14',
+      title: { ar: 'المواصلات', fr: 'Transports', en: 'Vehicles' },
+      subsets: [
+        {
+          name: { ar: 'المجموعة 1: مركبات برية', fr: 'Groupe 1 : Sur la route', en: 'Set 1: Land Vehicles' },
+          items: [
+            { ar: 'قِطَار', fr: 'Train', en: 'Train', emoji: '🚂' },
+            { ar: 'سَيَّارَة', fr: 'Voiture', en: 'Car', emoji: '🚗' },
+            { ar: 'حَافِلَة', fr: 'Bus', en: 'Bus', emoji: '🚌' },
+            { ar: 'دَرَّاجَة', fr: 'Vélo', en: 'Bicycle', emoji: '🚲' },
+            { ar: 'شَاحِنَة', fr: 'Camion', en: 'Truck', emoji: '🚚' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 2: في السماء والبحر', fr: 'Groupe 2 : Air et mer', en: 'Set 2: Air & Sea' },
+          items: [
+            { ar: 'طَائِرَة', fr: 'Avion', en: 'Airplane', emoji: '✈️' },
+            { ar: 'سَفِينَة', fr: 'Bateau', en: 'Ship', emoji: '🚢' },
+            { ar: 'صَارُوخ', fr: 'Fusée', en: 'Rocket', emoji: '🚀' },
+            { ar: 'مِرْوَحِيَّة', fr: 'Hélicoptère', en: 'Helicopter', emoji: '🚁' },
+            { ar: 'قَارِب', fr: 'Barque', en: 'Boat', emoji: '⛵' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 3: مركبات الخدمة', fr: 'Groupe 3 : Secours', en: 'Set 3: Service Vehicles' },
+          items: [
+            { ar: 'إِسْعَاف', fr: 'Ambulance', en: 'Ambulance', emoji: '🚑' },
+            { ar: 'إِطْفَاء', fr: 'Pompier', en: 'Fire truck', emoji: '🚒' },
+            { ar: 'شُرْطَة', fr: 'Police', en: 'Police car', emoji: '🚓' },
+            { ar: 'جَرَّار', fr: 'Tracteur', en: 'Tractor', emoji: '🚜' },
+            { ar: 'تَاكْسِي', fr: 'Taxi', en: 'Taxi', emoji: '🚕' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 4: تنقلات متنوعة', fr: 'Groupe 4 : Transports', en: 'Set 4: More Vehicles' },
+          items: [
+            { ar: 'مِتْرُو', fr: 'Métro', en: 'Subway', emoji: '🚇' },
+            { ar: 'تْرَامْوَاي', fr: 'Tramway', en: 'Tram', emoji: '🚊' },
+            { ar: 'دَرَّاجَة نَارِيَّة', fr: 'Moto', en: 'Motorcycle', emoji: '🏍️' },
+            { ar: 'مِنْطَاد', fr: 'Montgolfière', en: 'Balloon', emoji: '🎈' },
+            { ar: 'غَوَّاصَة', fr: 'Sous-marin', en: 'Submarine', emoji: '🚤' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'food',
+      icon: '🍓',
+      bg: '#8AC926',
+      shadow: '#558B13',
+      title: { ar: 'الفواكه والطعام', fr: 'Nourriture', en: 'Food' },
+      subsets: [
+        {
+          name: { ar: 'المجموعة 1: فواكه لذيذة', fr: 'Groupe 1 : Fruits', en: 'Set 1: Yummy Fruits' },
+          items: [
+            { ar: 'تُفَّاحَة', fr: 'Pomme', en: 'Apple', emoji: '🍎' },
+            { ar: 'مَوْزَة', fr: 'Banane', en: 'Banana', emoji: '🍌' },
+            { ar: 'بُرْتُقَالَة', fr: 'Orange', en: 'Orange', emoji: '🍊' },
+            { ar: 'فَرَاوِلَة', fr: 'Fraise', en: 'Strawberry', emoji: '🍓' },
+            { ar: 'عِنَب', fr: 'Raisin', en: 'Grapes', emoji: '🍇' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 2: فواكه الصيف', fr: 'Groupe 2 : Fruits d’été', en: 'Set 2: Summer Fruits' },
+          items: [
+            { ar: 'بِطِّيخ', fr: 'Pastèque', en: 'Watermelon', emoji: '🍉' },
+            { ar: 'أَنَانَاس', fr: 'Ananas', en: 'Pineapple', emoji: '🍍' },
+            { ar: 'كَرَز', fr: 'Cerise', en: 'Cherry', emoji: '🍒' },
+            { ar: 'خَوْخ', fr: 'Pêche', en: 'Peach', emoji: '🍑' },
+            { ar: 'إِجَّاص', fr: 'Poire', en: 'Pear', emoji: '🍐' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 3: خضروات مفيدة', fr: 'Groupe 3 : Légumes', en: 'Set 3: Vegetables' },
+          items: [
+            { ar: 'جَزَر', fr: 'Carotte', en: 'Carrot', emoji: '🥕' },
+            { ar: 'طَمَاطِم', fr: 'Tomate', en: 'Tomato', emoji: '🍅' },
+            { ar: 'خِيَار', fr: 'Concombre', en: 'Cucumber', emoji: '🥒' },
+            { ar: 'بَطَاطَا', fr: 'Pomme de terre', en: 'Potato', emoji: '🥔' },
+            { ar: 'ذُرَة', fr: 'Maïs', en: 'Corn', emoji: '🌽' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 4: طعام يومي', fr: 'Groupe 4 : Repas', en: 'Set 4: Daily Food' },
+          items: [
+            { ar: 'خُبْز', fr: 'Pain', en: 'Bread', emoji: '🍞' },
+            { ar: 'حَلِيب', fr: 'Lait', en: 'Milk', emoji: '🥛' },
+            { ar: 'جُبْن', fr: 'Fromage', en: 'Cheese', emoji: '🧀' },
+            { ar: 'عَسَل', fr: 'Miel', en: 'Honey', emoji: '🍯' },
+            { ar: 'مَاء', fr: 'Eau', en: 'Water', emoji: '💧' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'family',
+      icon: '🏡',
+      bg: '#1982C4',
+      shadow: '#0F5280',
+      title: { ar: 'العائلة والأبطال', fr: 'La Famille', en: 'Family' },
+      subsets: [
+        {
+          name: { ar: 'المجموعة 1: أسرتي الحبيبة', fr: 'Groupe 1 : Ma famille', en: 'Set 1: My Family' },
+          items: [
+            { ar: 'أَبِي', fr: 'Papa', en: 'Father', emoji: '👨🏻' },
+            { ar: 'أُمِّي', fr: 'Maman', en: 'Mother', emoji: '👩🏻' },
+            { ar: 'أَخِي', fr: 'Mon frère', en: 'Brother', emoji: '👦🏻' },
+            { ar: 'أُخْتِي', fr: 'Ma sœur', en: 'Sister', emoji: '👧🏻' },
+            { ar: 'رَضِيع', fr: 'Bébé', en: 'Baby', emoji: '👶🏻' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 2: الأقارب', fr: 'Groupe 2 : Les proches', en: 'Set 2: Relatives' },
+          items: [
+            { ar: 'جَدِّي', fr: 'Grand-père', en: 'Grandfather', emoji: '👴🏻' },
+            { ar: 'جَدَّتِي', fr: 'Grand-mère', en: 'Grandmother', emoji: '👵🏻' },
+            { ar: 'عَمِّي', fr: 'Oncle', en: 'Uncle', emoji: '🧔🏻' },
+            { ar: 'خَالَتِي', fr: 'Tante', en: 'Aunt', emoji: '🧕🏻' },
+            { ar: 'عَائِلَة', fr: 'Famille', en: 'Family', emoji: '👨‍👩‍👦‍👦' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 3: الأبطال', fr: 'Groupe 3 : Champions', en: 'Set 3: Heroes' },
+          items: [
+            { ar: 'طَهَ', fr: 'Taha', en: 'Taha', emoji: '👦🏻' },
+            { ar: 'عِمْرَانْ', fr: 'Imrane', en: 'Imrane', emoji: '🧒🏻' },
+            { ar: 'بَطَل', fr: 'Champion', en: 'Hero', emoji: '🦸🏻‍♂️' },
+            { ar: 'صَدِيق', fr: 'Ami', en: 'Friend', emoji: '🤝' },
+            { ar: 'مُعَلِّمَة', fr: 'Maîtresse', en: 'Teacher', emoji: '👩🏻‍🏫' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 4: مشاعر طيبة', fr: 'Groupe 4 : Émotions', en: 'Set 4: Good Feelings' },
+          items: [
+            { ar: 'حُبّ', fr: 'Amour', en: 'Love', emoji: '❤️' },
+            { ar: 'فَرَح', fr: 'Joie', en: 'Joy', emoji: '😊' },
+            { ar: 'ابْتِسَامَة', fr: 'Sourire', en: 'Smile', emoji: '😄' },
+            { ar: 'هَدِيَّة', fr: 'Cadeau', en: 'Gift', emoji: '🎁' },
+            { ar: 'تَعَاوُن', fr: 'Entraide', en: 'Teamwork', emoji: '🌟' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'body',
+      icon: '🖐️',
+      bg: '#6A4C93',
+      shadow: '#472F69',
+      title: { ar: 'أعضاء الجسم', fr: 'Le Corps', en: 'Body Parts' },
+      subsets: [
+        {
+          name: { ar: 'المجموعة 1: الوجه', fr: 'Groupe 1 : Le visage', en: 'Set 1: Face' },
+          items: [
+            { ar: 'عَيْن', fr: 'Œil', en: 'Eye', emoji: '👁️' },
+            { ar: 'أَنْف', fr: 'Nez', en: 'Nose', emoji: '👃🏻' },
+            { ar: 'فَم', fr: 'Bouche', en: 'Mouth', emoji: '👄' },
+            { ar: 'أُذُن', fr: 'Oreille', en: 'Ear', emoji: '👂🏻' },
+            { ar: 'أَسْنَان', fr: 'Dents', en: 'Teeth', emoji: '🦷' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 2: الأطراف', fr: 'Groupe 2 : Les membres', en: 'Set 2: Limbs' },
+          items: [
+            { ar: 'يَد', fr: 'Main', en: 'Hand', emoji: '✋🏻' },
+            { ar: 'قَدَم', fr: 'Pied', en: 'Foot', emoji: '🦶🏻' },
+            { ar: 'ذِرَاع', fr: 'Bras', en: 'Arm', emoji: '💪🏻' },
+            { ar: 'أَصَابِع', fr: 'Doigts', en: 'Fingers', emoji: '🖐️' },
+            { ar: 'رَأْس', fr: 'Tête', en: 'Head', emoji: '🧒🏻' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 3: الحواس', fr: 'Groupe 3 : Le corps', en: 'Set 3: Senses' },
+          items: [
+            { ar: 'قَلْب', fr: 'Cœur', en: 'Heart', emoji: '❤️' },
+            { ar: 'عَقْل', fr: 'Cerveau', en: 'Brain', emoji: '🧠' },
+            { ar: 'لِسَان', fr: 'Langue', en: 'Tongue', emoji: '👅' },
+            { ar: 'شَعْر', fr: 'Cheveux', en: 'Hair', emoji: '💇🏻‍♂️' },
+            { ar: 'قُوَّة', fr: 'Force', en: 'Strength', emoji: '⚡' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 4: النظافة', fr: 'Groupe 4 : Hygiène', en: 'Set 4: Hygiene' },
+          items: [
+            { ar: 'صَابُون', fr: 'Savon', en: 'Soap', emoji: '🧼' },
+            { ar: 'فُرْشَاة', fr: 'Brosse', en: 'Toothbrush', emoji: '🪥' },
+            { ar: 'مِنْشَفَة', fr: 'Serviette', en: 'Towel', emoji: '🧣' },
+            { ar: 'نَظَافَة', fr: 'Propreté', en: 'Clean', emoji: '✨' },
+            { ar: 'صِحَّة', fr: 'Santé', en: 'Health', emoji: '💚' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'shapes',
+      icon: '⭐',
+      bg: '#F72585',
+      shadow: '#B5175E',
+      title: { ar: 'الأشكال والأرقام', fr: 'Formes & Chiffres', en: 'Shapes & Numbers' },
+      subsets: [
+        {
+          name: { ar: 'المجموعة 1: الأرقام 1-5', fr: 'Groupe 1 : Chiffres 1-5', en: 'Set 1: Numbers 1-5' },
+          items: [
+            { ar: 'وَاحِد', fr: 'Un', en: 'One', emoji: '1️⃣' },
+            { ar: 'اثْنَان', fr: 'Deux', en: 'Two', emoji: '2️⃣' },
+            { ar: 'ثَلَاثَة', fr: 'Trois', en: 'Three', emoji: '3️⃣' },
+            { ar: 'أَرْبَعَة', fr: 'Quatre', en: 'Four', emoji: '4️⃣' },
+            { ar: 'خَمْسَة', fr: 'Cinq', en: 'Five', emoji: '5️⃣' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 2: الأرقام 6-10', fr: 'Groupe 2 : Chiffres 6-10', en: 'Set 2: Numbers 6-10' },
+          items: [
+            { ar: 'سِتَّة', fr: 'Six', en: 'Six', emoji: '6️⃣' },
+            { ar: 'سَبْعَة', fr: 'Sept', en: 'Seven', emoji: '7️⃣' },
+            { ar: 'ثَمَانِيَة', fr: 'Huit', en: 'Eight', emoji: '8️⃣' },
+            { ar: 'تِسْعَة', fr: 'Neuf', en: 'Nine', emoji: '9️⃣' },
+            { ar: 'عَشَرَة', fr: 'Dix', en: 'Ten', emoji: '🔟' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 3: الأشكال الهندسية', fr: 'Groupe 3 : Formes 1', en: 'Set 3: Shapes 1' },
+          items: [
+            { ar: 'دَائِرَة', fr: 'Cercle', en: 'Circle', emoji: '🔴' },
+            { ar: 'مُرَبَّع', fr: 'Carré', en: 'Square', emoji: '🟦' },
+            { ar: 'مُثَلَّث', fr: 'Triangle', en: 'Triangle', emoji: '🔺' },
+            { ar: 'نَجْمَة', fr: 'Étoile', en: 'Star', emoji: '⭐' },
+            { ar: 'مُعَيَّن', fr: 'Losange', en: 'Diamond', emoji: '🔶' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 4: رموز وأشكال', fr: 'Groupe 4 : Formes 2', en: 'Set 4: Shapes 2' },
+          items: [
+            { ar: 'هِلَال', fr: 'Croissant', en: 'Crescent', emoji: '🌙' },
+            { ar: 'مُكَعَّب', fr: 'Cube', en: 'Cube', emoji: '🧊' },
+            { ar: 'كُرَة', fr: 'Sphère', en: 'Ball', emoji: '⚽' },
+            { ar: 'هَرَم', fr: 'Pyramide', en: 'Pyramid', emoji: '📐' },
+            { ar: 'خَطّ', fr: 'Ligne', en: 'Line', emoji: '➖' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'home',
+      icon: '🧸',
+      bg: '#00BBF9',
+      shadow: '#0081B4',
+      title: { ar: 'المنزل والأدوات', fr: 'La Maison', en: 'Home' },
+      subsets: [
+        {
+          name: { ar: 'المجموعة 1: أثاث المنزل', fr: 'Groupe 1 : Meubles', en: 'Set 1: Furniture' },
+          items: [
+            { ar: 'بَيْت', fr: 'Maison', en: 'House', emoji: '🏠' },
+            { ar: 'بَاب', fr: 'Porte', en: 'Door', emoji: '🚪' },
+            { ar: 'كُرْسِي', fr: 'Chaise', en: 'Chair', emoji: '🪑' },
+            { ar: 'سَرِير', fr: 'Lit', en: 'Bed', emoji: '🛏️' },
+            { ar: 'أَرِيكَة', fr: 'Canapé', en: 'Sofa', emoji: '🛋️' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 2: أدوات الدراسة', fr: 'Groupe 2 : École', en: 'Set 2: Study Tools' },
+          items: [
+            { ar: 'كِتَاب', fr: 'Livre', en: 'Book', emoji: '📖' },
+            { ar: 'قَلَم', fr: 'Stylo', en: 'Pen', emoji: '✏️' },
+            { ar: 'حَقِيبَة', fr: 'Sac', en: 'Backpack', emoji: '🎒' },
+            { ar: 'مِقَصّ', fr: 'Ciseaux', en: 'Scissors', emoji: '✂️' },
+            { ar: 'مِسْطَرَة', fr: 'Règle', en: 'Ruler', emoji: '📏' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 3: في المطبخ', fr: 'Groupe 3 : Cuisine', en: 'Set 3: Kitchen' },
+          items: [
+            { ar: 'مِلْعَقَة', fr: 'Cuillère', en: 'Spoon', emoji: '🥄' },
+            { ar: 'كُوب', fr: 'Tasse', en: 'Cup', emoji: '🥤' },
+            { ar: 'صَحْن', fr: 'Assiette', en: 'Plate', emoji: '🍽️' },
+            { ar: 'سِكِّين', fr: 'Couteau', en: 'Knife', emoji: '🔪' },
+            { ar: 'قِدْر', fr: 'Marmite', en: 'Pot', emoji: '🍲' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 4: أشياء يومية', fr: 'Groupe 4 : Objets', en: 'Set 4: Daily Items' },
+          items: [
+            { ar: 'سَاعَة', fr: 'Horloge', en: 'Clock', emoji: '⏰' },
+            { ar: 'مِفْتَاح', fr: 'Clé', en: 'Key', emoji: '🔑' },
+            { ar: 'مِظَلَّة', fr: 'Parapluie', en: 'Umbrella', emoji: '☂️' },
+            { ar: 'مِصْبَاح', fr: 'Lampe', en: 'Lamp', emoji: '💡' },
+            { ar: 'هَاتِف', fr: 'Téléphone', en: 'Phone', emoji: '📱' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'nature',
+      icon: '🌈',
+      bg: '#F59E0B',
+      shadow: '#B45309',
+      title: { ar: 'الطبيعة والكون', fr: 'La Nature', en: 'Nature' },
+      subsets: [
+        {
+          name: { ar: 'المجموعة 1: السماء والطقس', fr: 'Groupe 1 : Le ciel', en: 'Set 1: Sky & Weather' },
+          items: [
+            { ar: 'شَمْس', fr: 'Soleil', en: 'Sun', emoji: '☀️' },
+            { ar: 'قَمَر', fr: 'Lune', en: 'Moon', emoji: '🌕' },
+            { ar: 'نَجْم', fr: 'Étoile', en: 'Star', emoji: '✨' },
+            { ar: 'سَحَابَة', fr: 'Nuage', en: 'Cloud', emoji: '☁️' },
+            { ar: 'مَطَر', fr: 'Pluie', en: 'Rain', emoji: '🌧️' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 2: النباتات', fr: 'Groupe 2 : Plantes', en: 'Set 2: Plants' },
+          items: [
+            { ar: 'شَجَرَة', fr: 'Arbre', en: 'Tree', emoji: '🌳' },
+            { ar: 'زَهْرَة', fr: 'Fleur', en: 'Flower', emoji: '🌸' },
+            { ar: 'نَخْلَة', fr: 'Palmier', en: 'Palm tree', emoji: '🌴' },
+            { ar: 'وَرَقَة', fr: 'Feuille', en: 'Leaf', emoji: '🍃' },
+            { ar: 'صَبَّار', fr: 'Cactus', en: 'Cactus', emoji: '🌵' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 3: التضاريس', fr: 'Groupe 3 : Paysages', en: 'Set 3: Landscapes' },
+          items: [
+            { ar: 'جَبَل', fr: 'Montagne', en: 'Mountain', emoji: '⛰️' },
+            { ar: 'بَحْر', fr: 'Mer', en: 'Sea', emoji: '🌊' },
+            { ar: 'صَحْرَاء', fr: 'Désert', en: 'Desert', emoji: '🏜️' },
+            { ar: 'جَزِيرَة', fr: 'Île', en: 'Island', emoji: '🏝️' },
+            { ar: 'قَوْس قُزَح', fr: 'Arc-en-ciel', en: 'Rainbow', emoji: '🌈' }
+          ]
+        },
+        {
+          name: { ar: 'المجموعة 4: الفصول', fr: 'Groupe 4 : Éléments', en: 'Set 4: Elements' },
+          items: [
+            { ar: 'ثَلْج', fr: 'Neige', en: 'Snow', emoji: '❄️' },
+            { ar: 'نَار', fr: 'Feu', en: 'Fire', emoji: '🔥' },
+            { ar: 'رِيَاح', fr: 'Vent', en: 'Wind', emoji: '💨' },
+            { ar: 'أَرْض', fr: 'Terre', en: 'Earth', emoji: '🌍' },
+            { ar: 'بَرْق', fr: 'Éclair', en: 'Lightning', emoji: '⚡' }
+          ]
+        }
+      ]
+    }
+  ];
+
+  function selectChildPreset(mode) {
+    selectedChildMode = mode;
+    customChildName = '';
+    document.getElementById('customChildInput').value = '';
+    document.getElementById('btnTaha').classList.toggle('selected', mode === 'taha');
+    document.getElementById('btnOmran').classList.toggle('selected', mode === 'omran');
+    document.getElementById('btnBoth').classList.toggle('selected', mode === 'both');
+    playCheerfulChime('success');
+  }
+
+  function onCustomNameInput(val) {
+    if (val.trim().length > 0) {
+      customChildName = val.trim();
+      selectedChildMode = 'custom';
+      document.getElementById('btnTaha').classList.remove('selected');
+      document.getElementById('btnOmran').classList.remove('selected');
+      document.getElementById('btnBoth').classList.remove('selected');
+    } else {
+      selectChildPreset('both');
+    }
+  }
+
+  function getMotivationText(lang) {
+    var l = lang || currentLang;
+    var childName = getActiveChildDisplayName(l);
+
+    if (l === 'fr') {
+      return selectedChildMode === 'both'
+        ? 'Allez les champions ! Commençons notre belle aventure avec ' + childName + ' !'
+        : 'Allez champion ! Commençons notre belle aventure avec ' + childName + ' !';
+    }
+    if (l === 'en') {
+      return selectedChildMode === 'both'
+        ? 'Let’s go champions! Let’s start our fun journey with ' + childName + '!'
+        : 'Let’s go champion! Let’s start our fun journey with ' + childName + '!';
+    }
+    return selectedChildMode === 'both'
+      ? 'هَيَّا يَا أَبْطَالْ! لِنَبْدَأْ رِحْلَتَنَا الْمُمْتِعَةَ مَعَ ' + childName + '!'
+      : 'هَيَّا يَا بَطَلْ! لِنَبْدَأْ رِحْلَتَنَا الْمُمْتِعَةَ مَعَ ' + childName + '!';
+  }
+
+  function speakMotivation() {
+    playCheerfulChime('start');
+    var childName = getActiveChildDisplayName(currentLang);
+
+    setTimeout(function() {
+      if (currentLang === 'fr') {
+        var intro = selectedChildMode === 'both' ? 'Allez les champions !' : 'Allez ' + childName + ' !';
+        var body = selectedChildMode === 'both'
+          ? 'Commençons notre belle aventure avec ' + childName + ' !'
+          : 'Commençons notre belle aventure et apprenons ensemble !';
+        speakLivelyPhrases([
+          { text: intro, rate: 1.0, pitch: 1.25 },
+          { text: body, rate: 0.96, pitch: 1.15 }
+        ], 'fr');
+      } else if (currentLang === 'en') {
+        var introEn = selectedChildMode === 'both' ? 'Let’s go champions!' : 'Let’s go ' + childName + '!';
+        var bodyEn = selectedChildMode === 'both'
+          ? 'Let’s start our fun journey with ' + childName + '!'
+          : 'Let’s start our fun journey and learn together!';
+        speakLivelyPhrases([
+          { text: introEn, rate: 1.0, pitch: 1.25 },
+          { text: bodyEn, rate: 0.96, pitch: 1.15 }
+        ], 'en');
+      } else {
+        var introAr = selectedChildMode === 'both' ? 'هَيَّا يَا أَبْطَالْ!' : 'هَيَّا يَا ' + childName + '!';
+        var bodyAr = selectedChildMode === 'both'
+          ? 'لِنَبْدَأْ رِحْلَتَنَا الْمُمْتِعَةَ مَعَ ' + childName + '!'
+          : 'لِنَبْدَأْ رِحْلَتَنَا الْمُمْتِعَةَ وَ نَتَعَلَّمَ مَعاً!';
+        speakLivelyPhrases([
+          { text: introAr, rate: 1.0, pitch: 1.28 },
+          { text: bodyAr, rate: 0.96, pitch: 1.18 }
+        ], 'ar');
+      }
+    }, 380);
+  }
+
+  function getGroupPraiseDisplayText() {
+    var childName = getActiveChildDisplayName(currentLang);
+    if (currentLang === 'fr') {
+      return 'Bravo ' + childName + ' ! Excellent ! 🎉';
+    }
+    if (currentLang === 'en') {
+      return 'Awesome ' + childName + '! Well done! 🎉';
+    }
+    return selectedChildMode === 'both'
+      ? 'أَحْسَنْتُمَا يَا ' + childName + '! 🎉'
+      : 'أَحْسَنْتَ يَا ' + childName + '! 🎉';
+  }
+
+  function speakGroupPraise() {
+    playCheerfulChime('celebration');
+    var childName = getActiveChildDisplayName(currentLang);
+
+    setTimeout(function() {
+      if (currentLang === 'fr') {
+        var cheersFr = ['Bravo', 'Excellent', 'Magnifique'];
+        var pickFr = cheersFr[Math.floor(Math.random() * cheersFr.length)];
+        var secondLineFr = selectedChildMode === 'both'
+          ? 'Vous êtes de vrais champions !'
+          : 'Tu es un vrai champion !';
+        speakLivelyPhrases([
+          { text: pickFr + ' ' + childName + ' !', rate: 1.0, pitch: 1.26 },
+          { text: secondLineFr, rate: 0.96, pitch: 1.16 }
+        ], 'fr');
+      } else if (currentLang === 'en') {
+        var cheersEn = ['Awesome job', 'Well done', 'Superstar'];
+        var pickEn = cheersEn[Math.floor(Math.random() * cheersEn.length)];
+        var secondLineEn = selectedChildMode === 'both'
+          ? 'You are both amazing champions!'
+          : 'You are an amazing champion!';
+        speakLivelyPhrases([
+          { text: pickEn + ' ' + childName + '!', rate: 1.0, pitch: 1.26 },
+          { text: secondLineEn, rate: 0.96, pitch: 1.16 }
+        ], 'en');
+      } else {
+        var cheersAr = ['يَا سَلَامْ! أَحْسَنْتَ يَا', 'رَائِعٌ جِدّاً! مُمْتَازْ يَا', 'بَرَافُو يَا بَطَلْ! أَحْسَنْتَ يَا'];
+        var pickAr = cheersAr[Math.floor(Math.random() * cheersAr.length)];
+        if (selectedChildMode === 'both') {
+          speakLivelyPhrases([
+            { text: 'يَا سَلَامْ! أَحْسَنْتُمَا يَا ' + childName + '!', rate: 1.0, pitch: 1.3 },
+            { text: 'أَنْتُمَا أَبْطَالٌ رَائِعُونَ حَقّاً!', rate: 0.96, pitch: 1.2 }
+          ], 'ar');
+        } else {
+          speakLivelyPhrases([
+            { text: pickAr + ' ' + childName + '!', rate: 1.0, pitch: 1.3 },
+            { text: 'أَنْتَ بَطَلٌ ذَكِيٌّ وَ رَائِعْ!', rate: 0.96, pitch: 1.2 }
+          ], 'ar');
+        }
+      }
+    }, 550);
+  }
+
+  function speakQuickGameCheer(isCorrect) {
+    var childName = getActiveChildDisplayName(currentLang);
+    if (isCorrect) {
+      if (currentLang === 'fr') {
+        speakLivelyPhrases([{ text: 'Bravo ' + childName + ' !', rate: 1.02, pitch: 1.26 }], 'fr');
+      } else if (currentLang === 'en') {
+        speakLivelyPhrases([{ text: 'Great job ' + childName + '!', rate: 1.02, pitch: 1.26 }], 'en');
+      } else {
+        var msg = selectedChildMode === 'both'
+          ? 'رَائِعٌ يَا ' + childName + '!'
+          : 'أَحْسَنْتَ يَا ' + childName + '!';
+        speakLivelyPhrases([{ text: msg, rate: 1.02, pitch: 1.28 }], 'ar');
+      }
+    } else {
+      if (currentLang === 'fr') {
+        speakLivelyPhrases([{ text: 'Essaie encore champion !', rate: 0.98, pitch: 1.2 }], 'fr');
+      } else if (currentLang === 'en') {
+        speakLivelyPhrases([{ text: 'Try again champion!', rate: 0.98, pitch: 1.2 }], 'en');
+      } else {
+        speakLivelyPhrases([{ text: 'حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلْ!', rate: 0.98, pitch: 1.2 }], 'ar');
+      }
+    }
+  }
+
+  function startJourney() {
+    document.getElementById('welcomeOverlay').style.display = 'none';
+    applyLanguageToUI();
+    speakMotivation();
+  }
+
+  function openChildSelector() {
+    document.getElementById('welcomeOverlay').style.display = 'flex';
+  }
+
+  function applyLanguageToUI() {
+    var t = uiTranslations[currentLang];
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = currentLang;
+
+    document.getElementById('welcomeTitle').textContent = t.welcomeTitle;
+    document.getElementById('welcomeSub').textContent = t.welcomeSub;
+    document.getElementById('lblTaha').textContent = childNamesByLang.taha[currentLang];
+    document.getElementById('lblOmran').textContent = childNamesByLang.omran[currentLang];
+    document.getElementById('btnBoth').textContent = t.bothBtn;
+    document.getElementById('customChildInput').placeholder = t.customPlaceholder;
+    document.getElementById('startJourneyBtn').textContent = t.startBtn;
+
+    document.getElementById('activeChildBadge').textContent = '👦🏻 ' + getActiveChildDisplayName(currentLang) + ' ▾';
+    document.getElementById('greetingBannerText').textContent = getMotivationText(currentLang);
+    document.getElementById('speakGreetBtn').textContent = t.cheerBtn;
+
+    document.getElementById('backToDomainsBtn').textContent = t.allDomains;
+    document.getElementById('replayCardsBtn').textContent = t.replayBtn;
+    document.getElementById('startGameCelebBtn').textContent = t.gameBtn;
+    document.getElementById('exitGameBtn').textContent = t.exitBtn;
+    document.getElementById('gameQuestionHint').textContent = t.gameHint;
+    document.getElementById('replayGameBtn').textContent = t.replayBtn;
+    document.getElementById('finishGameBtn').textContent = t.finishBtn;
+  }
+
+  function setLang(lang, btn) {
+    currentLang = lang;
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.remove('active');
+    }
+    btn.classList.add('active');
+    applyLanguageToUI();
+    renderDomains();
+    if (activeDomainIndex !== null) {
+      openDomain(activeDomainIndex);
+    }
+  }
+
+  var activeDomainIndex = null;
+  var activeSubsetItems = [];
+
+  function renderDomains() {
+    var grid = document.getElementById('domainsView');
+    grid.innerHTML = '';
+    domainsData.forEach(function(dom, idx) {
+      var card = document.createElement('div');
+      card.className = 'domain-card';
+      card.style.background = dom.bg;
+      card.style.boxShadow = '0 8px 0 ' + dom.shadow;
+      card.onclick = function() {
+        playCheerfulChime('success');
+        openDomain(idx);
+      };
+      card.innerHTML =
+        '<div class="domain-emoji-circle">' + dom.icon + '</div>' +
+        '<div class="domain-title">' + dom.title[currentLang] + '</div>';
+      grid.appendChild(card);
+    });
+  }
+
+  function showDomains() {
+    activeDomainIndex = null;
+    document.getElementById('subsetsView').style.display = 'none';
+    document.getElementById('domainsView').style.display = 'grid';
+  }
+
+  function openDomain(idx) {
+    activeDomainIndex = idx;
+    var dom = domainsData[idx];
+    var t = uiTranslations[currentLang];
+    document.getElementById('domainsView').style.display = 'none';
+    document.getElementById('subsetsView').style.display = 'block';
+
+    var titlePill = document.getElementById('selectedDomainTitle');
+    titlePill.textContent = dom.icon + ' ' + dom.title[currentLang];
+    titlePill.style.background = dom.bg;
+
+    var list = document.getElementById('subsetsList');
+    list.innerHTML = '';
+
+    dom.subsets.forEach(function(sub, sIdx) {
+      var chipsHtml = sub.items
+        .map(function(it) { return '<span class="word-chip">' + it[currentLang] + '</span>'; })
+        .join('');
+
+      var box = document.createElement('div');
+      box.className = 'subset-box';
+      box.style.borderColor = dom.bg;
+      box.style.boxShadow = '0 8px 0 ' + dom.shadow;
+
+      box.innerHTML =
+        '<div>' +
+          '<div class="subset-header-badge" style="background:' + dom.bg + ';">' + sub.name[currentLang] + '</div>' +
+          '<div class="subset-words-chips">' + chipsHtml + '</div>' +
+        '</div>' +
+        '<div class="subset-actions">' +
+          '<button type="button" class="play-cards-btn" onclick="startFlashcards(' + idx + ', ' + sIdx + ')">' + t.cardsBtn + '</button>' +
+          '<button type="button" class="play-game-btn" onclick="startGame(' + idx + ', ' + sIdx + ')">' + t.gameBtn + '</button>' +
+        '</div>';
+      list.appendChild(box);
+    });
+  }
+
+  var flashcardTimer = null;
+  var currentCardIdx = 0;
+
+  function startFlashcards(dIdx, sIdx) {
+    activeSubsetItems = domainsData[dIdx].subsets[sIdx].items;
+    currentCardIdx = 0;
+    document.getElementById('flashcardStage').style.display = 'flex';
+    document.getElementById('flashcardCelebration').style.display = 'none';
+    runFlashcardStep();
+  }
+
+  function replayFlashcards() {
+    currentCardIdx = 0;
+    document.getElementById('flashcardCelebration').style.display = 'none';
+    runFlashcardStep();
+  }
+
+  function closeFlashcards() {
+    clearTimeout(flashcardTimer);
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    document.getElementById('flashcardStage').style.display = 'none';
+  }
+
+  function renderDots(activeIdx) {
+    var dots = document.getElementById('progressDots');
+    dots.innerHTML = '';
+    activeSubsetItems.forEach(function(_, i) {
+      var d = document.createElement('div');
+      d.className = 'dot' + (i === activeIdx ? ' active' : '');
+      dots.appendChild(d);
+    });
+  }
+
+  function runFlashcardStep() {
+    if (currentCardIdx >= activeSubsetItems.length) {
+      document.getElementById('domanWord').style.display = 'none';
+      document.getElementById('domanVisual').style.display = 'none';
+      document.getElementById('celebrationMsg').textContent = getGroupPraiseDisplayText();
+      document.getElementById('flashcardCelebration').style.display = 'flex';
+      speakGroupPraise();
+      return;
+    }
+
+    var item = activeSubsetItems[currentCardIdx];
+    var wordEl = document.getElementById('domanWord');
+    var visualEl = document.getElementById('domanVisual');
+    var visualContent = document.getElementById('domanVisualContent');
+
+    renderDots(currentCardIdx);
+
+    visualEl.style.display = 'none';
+    wordEl.style.display = 'block';
+    wordEl.textContent = item[currentLang];
+    speakWordClear(item[currentLang], currentLang);
+
+    flashcardTimer = setTimeout(function() {
+      wordEl.style.display = 'none';
+      visualEl.style.display = 'flex';
+
+      if (item.color) {
+        visualContent.innerHTML = '<div class="color-swatch" style="background:' + item.color + ';"></div>';
+      } else {
+        visualContent.innerHTML = '<span>' + item.emoji + '</span>';
+      }
+
+      flashcardTimer = setTimeout(function() {
+        currentCardIdx++;
+        runFlashcardStep();
+      }, 1500);
+    }, 1600);
+  }
+
+  var gameQueue = [];
+  var gameStep = 0;
+  var gameLocked = false;
+
+  function startGame(dIdx, sIdx) {
+    activeSubsetItems = domainsData[dIdx].subsets[sIdx].items;
+    initGameSession();
+  }
+
+  function startGameFromCelebration() {
+    closeFlashcards();
+    initGameSession();
+  }
+
+  function replayGame() {
+    initGameSession();
+  }
+
+  function initGameSession() {
+    gameQueue = activeSubsetItems.slice().sort(function() { return Math.random() - 0.5; });
+    gameStep = 0;
+    gameLocked = false;
+    document.getElementById('gameStage').style.display = 'flex';
+    document.getElementById('gamePlayArea').style.display = 'flex';
+    document.getElementById('gameCelebration').style.display = 'none';
+    loadGameQuestion();
+  }
+
+  function closeGame() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    document.getElementById('gameStage').style.display = 'none';
+  }
+
+  function speakCurrentGameWord() {
+    if (gameStep < gameQueue.length) {
+      speakWordClear(gameQueue[gameStep][currentLang], currentLang);
+    }
+  }
+
+  function loadGameQuestion() {
+    if (gameStep >= gameQueue.length) {
+      document.getElementById('gamePlayArea').style.display = 'none';
+      document.getElementById('gameCelebrationMsg').textContent = getGroupPraiseDisplayText();
+      document.getElementById('gameCelebration').style.display = 'flex';
+      speakGroupPraise();
+      return;
+    }
+
+    gameLocked = false;
+    var target = gameQueue[gameStep];
+    document.getElementById('gameScoreBadge').textContent = (gameStep + 1) + ' / ' + gameQueue.length;
+    document.getElementById('gameWordText').textContent = target[currentLang];
+    speakWordClear(target[currentLang], currentLang);
+
+    var distractors = activeSubsetItems
+      .filter(function(it) { return it.ar !== target.ar; })
+      .sort(function() { return Math.random() - 0.5; })
+      .slice(0, 3);
+
+    var options = [target].concat(distractors).sort(function() { return Math.random() - 0.5; });
+    var grid = document.getElementById('gameOptionsGrid');
+    grid.innerHTML = '';
+
+    options.forEach(function(opt) {
+      var card = document.createElement('div');
+      card.className = 'game-option-card';
+      if (opt.color) {
+        card.innerHTML = '<div style="width:95px; height:95px; border-radius:22px; background:' + opt.color + '; border:3px solid #DDD;"></div>';
+      } else {
+        card.textContent = opt.emoji;
+      }
+
+      card.onclick = function() {
+        if (gameLocked) return;
+        if (opt.ar === target.ar) {
+          gameLocked = true;
+          card.classList.add('correct');
+          playCheerfulChime('success');
+          setTimeout(function() {
+            speakQuickGameCheer(true);
+          }, 250);
+          setTimeout(function() {
+            gameStep++;
+            loadGameQuestion();
+          }, 1350);
+        } else {
+          card.classList.add('wrong');
+          playCheerfulChime('gentle_try');
+          speakQuickGameCheer(false);
+          setTimeout(function() { card.classList.remove('wrong'); }, 450);
+        }
+      };
+
+      grid.appendChild(card);
+    });
+  }
+
+  applyLanguageToUI();
+  renderDomains();
+</script>
+</body>
+</html>
