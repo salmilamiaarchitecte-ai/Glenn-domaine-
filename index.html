@@ -4,1364 +4,541 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Glenn domaine">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#FF9F1C">
-<title>Glenn domaine</title>
-
-<link id="appleTouchIcon" rel="apple-touch-icon">
-<link id="appManifest" rel="manifest">
-
+<meta name="theme-color" content="#FF7B54">
+<title>Glenn domaine - Taha & Imrane</title>
+<link rel="manifest" href="manifest.json">
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@800;900&display=swap');
+
   :root {
-    --bg-sky: #FFF9EC;
-    --doman-red: #E60026;
-    --sun-yellow: #FFD166;
-    --tangerine: #FF9F1C;
-    --mint: #06D6A0;
-    --sky-blue: #118AB2;
-    --berry: #EF476F;
-    --grape: #8338EC;
-    --text-dark: #2B2D42;
+    --bg: #FFF9EB;
+    --text: #1E293B;
+    --accent-red: #E71D36;
   }
 
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    -webkit-tap-highlight-color: transparent;
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(180deg, #FFFDF7 0%, #FFF3D6 100%);
-    color: var(--text-dark);
+    font-family: 'Cairo', 'Nunito', sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(#FDE68A 2px, transparent 2px), radial-gradient(#BAE6FD 2px, #FFF9EB 2px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
   }
 
-  /* Top Kid-Friendly Bar */
-  .top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px 18px;
+  /* Playful Kids Header */
+  header {
     background: #FFFFFF;
-    border-bottom: 4px solid #FFE5A5;
-    border-radius: 0 0 26px 26px;
-    box-shadow: 0 4px 14px rgba(255, 159, 28, 0.12);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 6px 0 #FDE68A;
+    border-bottom: 3px solid #F59E0B;
     position: sticky;
     top: 0;
     z-index: 50;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
-  .app-logo {
+  .logo {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 1.35rem;
     font-weight: 900;
-    color: var(--doman-red);
-    cursor: pointer;
+    font-size: 1.25rem;
+    color: #F97316;
   }
 
   .logo-badge {
+    background: linear-gradient(135deg, #FF9F1C, #FF5400);
+    color: #fff;
     width: 42px;
     height: 42px;
-    background: var(--sun-yellow);
     border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 0 #C2410C;
+  }
+
+  .controls-bar {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    box-shadow: 0 3px 0 #E0A800;
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
-  /* Big Fun Language Pills */
-  .lang-pills {
+  .lang-btn, .child-pill {
+    border: 3px solid #E2E8F0;
+    background: #FFF;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #CBD5E1;
+    transition: transform 0.1s;
+    color: var(--text);
+  }
+
+  .lang-btn:active, .child-pill:active {
+    transform: translateY(3px);
+    box-shadow: none;
+  }
+
+  .lang-btn.active {
+    background: #10B981;
+    border-color: #059669;
+    box-shadow: 0 3px 0 #047857;
+    color: #fff;
+  }
+
+  .child-pill {
+    background: #FEF3C7;
+    border-color: #F59E0B;
+    box-shadow: 0 3px 0 #D97706;
+    color: #B45309;
+  }
+
+  /* Welcome / Child Selector Screen */
+  .welcome-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, #38BDF8 0%, #BAE6FD 50%, #FEF08A 100%);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .welcome-card {
+    background: #FFF;
+    border-radius: 32px;
+    padding: 26px 20px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 12px 0 #F59E0B, 0 20px 40px rgba(0,0,0,0.15);
+    border: 4px solid #FBBF24;
+  }
+
+  .welcome-title {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #F97316;
+    margin-bottom: 6px;
+  }
+
+  .welcome-sub {
+    font-size: 1.05rem;
+    color: #475569;
+    margin-bottom: 18px;
+    font-weight: 800;
+  }
+
+  .child-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .choice-btn {
+    padding: 16px 10px;
+    border-radius: 22px;
+    border: 4px solid #E2E8F0;
+    background: #F8FAFC;
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: 0 5px 0 #CBD5E1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .choice-btn.selected {
+    border-color: #F97316;
+    background: #FFF7ED;
+    box-shadow: 0 5px 0 #EA580C;
+    color: #EA580C;
+  }
+
+  .both-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 22px;
+    border: 4px solid #E2E8F0;
+    background: #F8FAFC;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--text);
+    cursor: pointer;
+    margin-bottom: 12px;
+    box-shadow: 0 5px 0 #CBD5E1;
+  }
+
+  .both-btn.selected {
+    border-color: #10B981;
+    background: #ECFDF5;
+    box-shadow: 0 5px 0 #059669;
+    color: #047857;
+  }
+
+  .custom-name-box {
     display: flex;
     gap: 8px;
+    margin-bottom: 18px;
   }
 
-  .lang-pill {
-    border: none;
-    padding: 10px 15px;
+  .custom-name-box input {
+    flex: 1;
+    padding: 12px 14px;
     border-radius: 18px;
+    border: 3px solid #CBD5E1;
+    font-family: inherit;
     font-size: 1rem;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .start-journey-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 24px;
+    background: #FF6B35;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.3rem;
     font-weight: 900;
     cursor: pointer;
-    background: #F1F5F9;
-    color: #475569;
-    box-shadow: 0 4px 0 #CBD5E1;
+    box-shadow: 0 7px 0 #C2410C;
     transition: transform 0.1s;
   }
 
-  .lang-pill:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 #CBD5E1;
-  }
-
-  .lang-pill.active {
-    background: var(--mint);
-    color: #FFFFFF;
-    box-shadow: 0 4px 0 #059669;
+  .start-journey-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 2px 0 #C2410C;
   }
 
   /* Main Container */
   .container {
-    max-width: 960px;
+    max-width: 920px;
     margin: 0 auto;
-    padding: 18px 16px 90px;
+    padding: 18px 14px 70px;
   }
 
-  /* Parent Quick Settings Drawer */
-  .parent-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .stars-counter {
+  .banner-greeting {
     background: #FFFFFF;
-    border: 3px solid var(--sun-yellow);
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-weight: 900;
-    font-size: 1.1rem;
-    color: #D97706;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .parent-btn {
-    background: #FFFFFF;
-    border: 2px solid #E2E8F0;
-    padding: 8px 14px;
-    border-radius: 16px;
-    font-size: 0.9rem;
-    font-weight: 800;
-    color: #64748B;
-    cursor: pointer;
-  }
-
-  /* Speed & Parent Panel */
-  #parentPanel {
-    display: none;
-    background: #FFFFFF;
-    border: 3px solid #FFE5A5;
     border-radius: 24px;
-    padding: 16px;
-    margin-bottom: 18px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
-  }
-  #parentPanel.open { display: block; }
-
-  .speed-row {
+    padding: 14px 18px;
+    margin-bottom: 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 12px;
+    border: 4px solid #38BDF8;
+    box-shadow: 0 6px 0 #0284C7;
   }
 
-  .speed-chips {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .speed-chip {
-    padding: 8px 14px;
-    border-radius: 14px;
-    border: 2px solid #E2E8F0;
-    background: #F8FAFC;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .speed-chip.active {
-    background: #FFF0F3;
-    border-color: var(--doman-red);
-    color: var(--doman-red);
-  }
-
-  /* Screen 1: Domains Grid */
-  .screen-title {
-    text-align: center;
-    font-size: 1.55rem;
+  .banner-greeting h2 {
+    font-size: 1.15rem;
     font-weight: 900;
-    color: var(--text-dark);
-    margin-bottom: 16px;
+    color: #0369A1;
   }
 
+  .speak-greet-btn {
+    background: #F59E0B;
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #B45309;
+    white-space: nowrap;
+  }
+
+  .speak-greet-btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+  }
+
+  /* Joyful Colorful Domain Boxes */
   .domains-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
   }
-  @media (min-width: 650px) {
-    .domains-grid { grid-template-columns: repeat(4, 1fr); }
+
+  @media (min-width: 640px) {
+    .domains-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
   }
 
   .domain-card {
     border-radius: 28px;
-    padding: 20px 12px;
+    padding: 22px 12px;
     text-align: center;
     cursor: pointer;
+    transition: transform 0.12s;
     color: #FFFFFF;
+    border: 4px solid rgba(255,255,255,0.65);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    transition: transform 0.12s;
-    position: relative;
+    min-height: 165px;
   }
 
   .domain-card:active {
-    transform: translateY(5px);
+    transform: translateY(6px);
   }
 
-  .domain-icon {
-    font-size: 3.2rem;
-    background: rgba(255, 255, 255, 0.25);
+  .domain-emoji-circle {
     width: 78px;
     height: 78px;
-    border-radius: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: #FFFFFF;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.12);
   }
 
-  .domain-name {
+  .domain-title {
     font-size: 1.25rem;
     font-weight: 900;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    text-shadow: 0 2px 0 rgba(0,0,0,0.18);
   }
 
-  .domain-sub {
-    font-size: 0.85rem;
-    font-weight: 800;
-    background: rgba(0,0,0,0.18);
-    padding: 4px 12px;
-    border-radius: 12px;
-  }
-
-  /* Screen 2: Sets inside Selected Domain */
-  #setsScreen {
+  /* Subsets View */
+  .subsets-view {
     display: none;
   }
 
-  .back-kid-btn {
-    background: var(--tangerine);
-    color: #FFFFFF;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 20px;
-    font-size: 1.15rem;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 5px 0 #D97706;
-    margin-bottom: 18px;
-    display: inline-flex;
+  .top-nav-row {
+    display: flex;
     align-items: center;
-    gap: 8px;
-  }
-  .back-kid-btn:active {
-    transform: translateY(4px);
-    box-shadow: 0 1px 0 #D97706;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    gap: 10px;
+    flex-wrap: wrap;
   }
 
-  .sets-grid {
+  .back-btn {
+    background: #FFFFFF;
+    border: 3px solid #94A3B8;
+    box-shadow: 0 5px 0 #64748B;
+    padding: 10px 18px;
+    border-radius: 18px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .back-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+  }
+
+  .domain-header-pill {
+    padding: 10px 22px;
+    border-radius: 22px;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 900;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+  }
+
+  .subsets-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  @media (min-width: 600px) {
-    .sets-grid { grid-template-columns: repeat(2, 1fr); }
+
+  @media (min-width: 640px) {
+    .subsets-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
-  .set-card {
+  .subset-box {
     background: #FFFFFF;
-    border-radius: 28px;
-    padding: 22px;
-    border: 4px solid #FFE5A5;
-    box-shadow: 0 7px 0 #FDE68A;
+    border-radius: 26px;
+    padding: 18px;
+    border: 4px solid #FBBF24;
+    box-shadow: 0 8px 0 #F59E0B;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .subset-header-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 14px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .subset-words-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .word-chip {
+    background: #F1F5F9;
+    border: 2px solid #CBD5E1;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #334155;
+  }
+
+  .subset-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .play-cards-btn, .play-game-btn {
+    border: none;
+    padding: 14px 10px;
+    border-radius: 18px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 1rem;
     cursor: pointer;
-    transition: transform 0.12s;
-  }
-  .set-card:active {
-    transform: translateY(5px);
-    box-shadow: 0 2px 0 #FDE68A;
-  }
-
-  .set-badge {
-    font-size: 2.8rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
   }
 
-  .set-title {
-    font-size: 1.35rem;
-    font-weight: 900;
-    color: var(--text-dark);
+  .play-cards-btn {
+    background: #EF4444;
+    box-shadow: 0 5px 0 #B91C1C;
   }
 
-  .play-pill {
-    background: var(--doman-red);
-    color: #FFFFFF;
-    padding: 12px 28px;
-    border-radius: 22px;
-    font-size: 1.15rem;
-    font-weight: 900;
-    box-shadow: 0 5px 0 #9B001A;
-    margin-top: 4px;
+  .play-game-btn {
+    background: #10B981;
+    box-shadow: 0 5px 0 #047857;
   }
 
-  /* Pure Glenn Doman Fullscreen Flash Stage */
-  #flashStage {
+  .play-cards-btn:active, .play-game-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+  }
+
+  /* GLENN DOMAN FLASHCARD PLAYER */
+  .flashcard-stage {
     position: fixed;
     inset: 0;
     background: #FFFFFF;
-    z-index: 9999;
+    z-index: 300;
     display: none;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     padding: 20px;
   }
-  #flashStage.active { display: flex; }
 
-  .close-flash-btn {
+  .close-stage {
     position: absolute;
     top: 18px;
     left: 18px;
+    background: #FEE2E2;
+    border: 3px solid #FCA5A5;
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: none;
-    background: #F1F5F9;
-    color: #64748B;
     font-size: 1.4rem;
     font-weight: 900;
     cursor: pointer;
-    opacity: 0.55;
+    color: #DC2626;
   }
 
-  .flash-dots {
+  .progress-dots {
     position: absolute;
-    top: 26px;
+    top: 30px;
     display: flex;
-    gap: 12px;
+    gap: 10px;
   }
-  .f-dot {
-    width: 16px;
-    height: 16px;
+
+  .dot {
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
     background: #E2E8F0;
-    transition: 0.15s;
-  }
-  .f-dot.active {
-    background: var(--doman-red);
-    transform: scale(1.25);
   }
 
-  #domanWord {
-    font-size: clamp(4.8rem, 16vw, 11rem);
+  .dot.active {
+    background: #EF4444;
+    transform: scale(1.3);
+  }
+
+  .doman-word {
+    font-size: clamp(3.8rem, 14vw, 7.5rem);
     font-weight: 900;
-    color: var(--doman-red);
+    color: #E71D36;
     text-align: center;
-    line-height: 1.25;
+    line-height: 1.2;
   }
 
-  #domanColorSquare {
-    width: clamp(150px, 30vw, 240px);
-    height: clamp(150px, 30vw, 240px);
-    border-radius: 32px;
-    margin-bottom: 24px;
-    border: 4px solid #E2E8F0;
-    display: none;
-  }
-
-  /* Kid Celebration Screen */
-  #celebrationBox {
+  .doman-visual {
     display: none;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    gap: 18px;
-    max-width: 440px;
-    width: 100%;
+    justify-content: center;
+    animation: popIn 0.25s ease-out;
   }
 
-  .big-stars {
-    font-size: 4.2rem;
-    animation: bounce 0.8s infinite alternate;
-  }
-  @keyframes bounce {
-    from { transform: translateY(0); }
-    to { transform: translateY(-10px); }
-  }
-
-  .celeb-title {
-    font-size: 2.3rem;
-    font-weight: 900;
-    color: var(--mint);
-  }
-
-  .celeb-btn {
-    width: 100%;
-    padding: 16px;
-    border-radius: 22px;
-    border: none;
-    font-size: 1.25rem;
-    font-weight: 900;
-    cursor: pointer;
-    color: #FFFFFF;
-  }
-
-  /* Custom Add Modal inside Parent Panel */
-  .custom-inputs {
+  .doman-visual-box {
+    width: 260px;
+    height: 260px;
+    border-radius: 40px;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .custom-inputs input {
-    padding: 8px;
-    border-radius: 10px;
-    border: 2px solid #E2E8F0;
-    font-size: 0.9rem;
-    width: 100%;
-  }
-</style>
-</head>
-<body>
-
-<div class="top-bar">
-  <div class="app-logo" onclick="goHome()">
-    <div class="logo-badge">🌟</div>
-    <span>Glenn domaine</span>
-  </div>
-  <div class="lang-pills">
-    <button class="lang-pill active" data-lang="ar" onclick="setLang('ar')">عربي</button>
-    <button class="lang-pill" data-lang="en" onclick="setLang('en')">EN</button>
-    <button class="lang-pill" data-lang="fr" onclick="setLang('fr')">FR</button>
-  </div>
-</div>
-
-<div class="container">
-  <div class="parent-bar">
-    <div class="stars-counter">⭐ <span id="starCount">0</span></div>
-    <button class="parent-btn" id="parentToggleBtn" onclick="toggleParentPanel()">⚙️ إعدادات الأم</button>
-  </div>
-
-  <!-- Parent Settings -->
-  <div id="parentPanel">
-    <div class="speed-row">
-      <strong id="lblSpeed">سرعة تقليب البطاقة أوتوماتيكياً:</strong>
-      <div class="speed-chips">
-        <button class="speed-chip" data-ms="1000" id="sp1000" onclick="setSpeed(1000)">1 ثانية</button>
-        <button class="speed-chip active" data-ms="1500" id="sp1500" onclick="setSpeed(1500)">1.5 ثانية</button>
-        <button class="speed-chip" data-ms="2200" id="sp2200" onclick="setSpeed(2200)">2.2 ثانية</button>
-      </div>
-    </div>
-    <div class="speed-row">
-      <strong id="lblSwatch">إظهار رقعة اللون مع الكلمة (في مجال الألوان):</strong>
-      <button class="speed-chip" id="swatchBtn" onclick="toggleSwatch()">إيقاف (كلمة فقط)</button>
-    </div>
-    <div class="speed-row">
-      <strong id="lblVoiceTest">اختبار الصوت العربي:</strong>
-      <button class="speed-chip" id="testVoiceBtn" onclick="testArabicVoice()">🔊 اختبار النطق الآن</button>
-    </div>
-    <hr style="border:none; border-top:1px solid #EEE; margin:12px 0;">
-    <details>
-      <summary id="lblAddSummary" style="font-weight:800; color:var(--sky-blue); cursor:pointer;">+ إضافة مجموعة جديدة من 5 كلمات</summary>
-      <div style="margin-top:10px;">
-        <input type="text" id="cDeckTitle" placeholder="اسم المجموعة (مثلاً: أدواتي)" style="width:100%; padding:10px; border-radius:12px; border:2px solid #E2E8F0; margin-bottom:8px;">
-        <div class="custom-inputs">
-          <input id="cw1_ar" placeholder="1 عربي"><input id="cw1_en" placeholder="1 EN"><input id="cw1_fr" placeholder="1 FR">
-          <input id="cw2_ar" placeholder="2 عربي"><input id="cw2_en" placeholder="2 EN"><input id="cw2_fr" placeholder="2 FR">
-          <input id="cw3_ar" placeholder="3 عربي"><input id="cw3_en" placeholder="3 EN"><input id="cw3_fr" placeholder="3 FR">
-          <input id="cw4_ar" placeholder="4 عربي"><input id="cw4_en" placeholder="4 EN"><input id="cw4_fr" placeholder="4 FR">
-          <input id="cw5_ar" placeholder="5 عربي"><input id="cw5_en" placeholder="5 EN"><input id="cw5_fr" placeholder="5 FR">
-        </div>
-        <button id="btnSaveCustom" onclick="addCustomSet()" style="margin-top:10px; width:100%; padding:12px; background:var(--mint); color:#FFF; border:none; border-radius:14px; font-weight:900; cursor:pointer;">حفظ المجموعة في مجال "مجموعاتي"</button>
-      </div>
-    </details>
-  </div>
-
-  <!-- SCREEN 1: DOMAINS -->
-  <div id="domainsScreen">
-    <h1 class="screen-title" id="mainScreenTitle">اختر المجال الذي تحبه! 🎨🍎🏠</h1>
-    <div class="domains-grid" id="domainsGrid"></div>
-  </div>
-
-  <!-- SCREEN 2: SETS IN DOMAIN -->
-  <div id="setsScreen">
-    <button class="back-kid-btn" id="backHomeBtn" onclick="goHome()">🔙 كل المجالات</button>
-    <h1 class="screen-title" id="selectedDomainTitle"></h1>
-    <div class="sets-grid" id="setsGrid"></div>
-  </div>
-</div>
-
-<!-- SCREEN 3: FULLSCREEN GLENN DOMAN STAGE -->
-<div id="flashStage">
-  <button class="close-flash-btn" onclick="exitFlash()">✕</button>
-  <div class="flash-dots" id="flashDots"></div>
-
-  <div id="wordContainer" style="display:flex; flex-direction:column; align-items:center;">
-    <div id="domanColorSquare"></div>
-    <div id="domanWord"></div>
-  </div>
-
-  <div id="celebrationBox">
-    <div class="big-stars">🌟 🎉 🌟</div>
-    <div class="celeb-title" id="celebTitle">رائع يا بطل!</div>
-    <button class="celeb-btn" id="replayBtn" style="background:var(--tangerine); box-shadow:0 5px 0 #D97706;" onclick="replayShuffled()">🔀 العب مرة أخرى</button>
-    <button class="celeb-btn" id="exitCelebBtn" style="background:var(--sky-blue); box-shadow:0 5px 0 #075985;" onclick="exitFlash()">🔙 اختر مجموعة أخرى</button>
-  </div>
-</div>
-
-<script>
-// Dynamic PWA Icon & Manifest
-(function setupPWA() {
-  const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-    <rect width="512" height="512" rx="110" fill="#FFD166"/>
-    <rect x="56" y="86" width="400" height="340" rx="48" fill="#FFFFFF"/>
-    <text x="256" y="295" font-family="Arial, sans-serif" font-weight="900" font-size="145" fill="#E60026" text-anchor="middle">أ ب ج</text>
-  </svg>`;
-  const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
-  document.getElementById('appleTouchIcon').href = iconUrl;
-
-  const manifest = {
-    name: "Glenn domaine",
-    short_name: "Glenn domaine",
-    start_url: ".",
-    display: "standalone",
-    background_color: "#FFF9EC",
-    theme_color: "#FF9F1C",
-    icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
-  };
-  const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-  document.getElementById('appManifest').href = URL.createObjectURL(manifestBlob);
-})();
-
-// Full UI Translations so the entire interface switches smoothly with the selected language
-const UI_TEXT = {
-  ar: {
-    dir: 'rtl',
-    chooseDomain: 'اختر المجال الذي تحبه! 🎨🍎🏠',
-    allDomains: '🔙 كل المجالات',
-    setsCount: (n) => `${n} مجموعات`,
-    startCards: '▶ ابدأ البطاقات',
-    parentSettings: '⚙️ إعدادات الأم',
-    speedLabel: 'سرعة تقليب البطاقة أوتوماتيكياً:',
-    s1: '1 ثانية',
-    s15: '1.5 ثانية',
-    s22: '2.2 ثانية',
-    swatchLabel: 'إظهار رقعة اللون مع الكلمة (في مجال الألوان):',
-    swatchOn: 'مفعّل (لون + كلمة)',
-    swatchOff: 'إيقاف (كلمة فقط)',
-    voiceTestLabel: 'اختبار الصوت:',
-    voiceTestBtn: '🔊 اختبار النطق الآن',
-    addSummary: '+ إضافة مجموعة جديدة من 5 كلمات',
-    saveCustomBtn: 'حفظ المجموعة في مجال "مجموعاتي"',
-    celebTitle: 'رائع يا بطل!',
-    replayBtn: '🔀 العب مرة أخرى',
-    backSetsBtn: '🔙 اختر مجموعة أخرى',
-    customDomainTitle: 'مجموعاتي الخاصة'
-  },
-  en: {
-    dir: 'ltr',
-    chooseDomain: 'Choose a topic you love! 🎨🍎🏠',
-    allDomains: '🔙 All Topics',
-    setsCount: (n) => `${n} Sets`,
-    startCards: '▶ Start Cards',
-    parentSettings: '⚙️ Parent Settings',
-    speedLabel: 'Auto-flip card speed:',
-    s1: '1 sec',
-    s15: '1.5 sec',
-    s22: '2.2 sec',
-    swatchLabel: 'Show color square with word (in Colors):',
-    swatchOn: 'ON (Color + Word)',
-    swatchOff: 'OFF (Word Only)',
-    voiceTestLabel: 'Test Speech Voice:',
-    voiceTestBtn: '🔊 Test Voice Now',
-    addSummary: '+ Add a new set of 5 words',
-    saveCustomBtn: 'Save Set to "My Sets"',
-    celebTitle: 'Awesome Job!',
-    replayBtn: '🔀 Play Again',
-    backSetsBtn: '🔙 Choose Another Set',
-    customDomainTitle: 'My Custom Sets'
-  },
-  fr: {
-    dir: 'ltr',
-    chooseDomain: 'Choisis un thème que tu aimes ! 🎨🍎🏠',
-    allDomains: '🔙 Tous les thèmes',
-    setsCount: (n) => `${n} séries`,
-    startCards: '▶ Lancer les cartes',
-    parentSettings: '⚙️ Réglages Parents',
-    speedLabel: 'Vitesse de défilement automatique :',
-    s1: '1 sec',
-    s15: '1.5 sec',
-    s22: '2.2 sec',
-    swatchLabel: 'Afficher le carré de couleur (dans Couleurs) :',
-    swatchOn: 'Activé (Couleur + Mot)',
-    swatchOff: 'Désactivé (Mot seul)',
-    voiceTestLabel: 'Tester la voix :',
-    voiceTestBtn: '🔊 Tester la prononciation',
-    addSummary: '+ Ajouter une série de 5 mots',
-    saveCustomBtn: 'Enregistrer dans "Mes séries"',
-    celebTitle: 'Bravo champion !',
-    replayBtn: '🔀 Rejouer',
-    backSetsBtn: '🔙 Choisir une autre série',
-    customDomainTitle: 'Mes séries'
-  }
-};
-
-// Notice `ar_tts` contains full Arabic diacritics (التشكيل الكامل) so SpeechSynthesis pronounces every Arabic word 100% accurately, while `ar` shows clean unvoweled text on the card!
-const DOMAINS = [
-  {
-    id: 'colors',
-    title: { ar: 'الألوان', en: 'Colors', fr: 'Les Couleurs' },
-    icon: '🎨',
-    bg: '#FF6B6B',
-    shadow: '#C92A2A',
-    sets: [
-      {
-        title: { ar: 'المجموعة 1: ألوان مشرقة', en: 'Set 1: Bright Colors', fr: 'Série 1 : Couleurs vives' },
-        badge: '🔴🔵🟡',
-        cards: [
-          { ar: 'أحمر', ar_tts: 'أَحْمَر', en: 'Red', fr: 'Rouge', hex: '#E60026' },
-          { ar: 'أزرق', ar_tts: 'أَزْرَق', en: 'Blue', fr: 'Bleu', hex: '#1D4ED8' },
-          { ar: 'أصفر', ar_tts: 'أَصْفَر', en: 'Yellow', fr: 'Jaune', hex: '#FACC15' },
-          { ar: 'أخضر', ar_tts: 'أَخْضَر', en: 'Green', fr: 'Vert', hex: '#16A34A' },
-          { ar: 'برتقالي', ar_tts: 'بُرْتُقَالِي', en: 'Orange', fr: 'Orange', hex: '#F97316' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 2: ألوان جميلة', en: 'Set 2: Pretty Colors', fr: 'Série 2 : Jolies couleurs' },
-        badge: '🟣🩷🟤',
-        cards: [
-          { ar: 'أبيض', ar_tts: 'أَبْيَض', en: 'White', fr: 'Blanc', hex: '#FFFFFF' },
-          { ar: 'أسود', ar_tts: 'أَسْوَد', en: 'Black', fr: 'Noir', hex: '#111827' },
-          { ar: 'وردي', ar_tts: 'وَرْدِي', en: 'Pink', fr: 'Rose', hex: '#EC4899' },
-          { ar: 'بنفسجي', ar_tts: 'بَنَفْسَجِي', en: 'Purple', fr: 'Violet', hex: '#7E22CE' },
-          { ar: 'بني', ar_tts: 'بُنِّي', en: 'Brown', fr: 'Marron', hex: '#78350F' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 3: ألوان الطبيعة', en: 'Set 3: Nature Colors', fr: 'Série 3 : Couleurs nature' },
-        badge: '🩶🩵💛',
-        cards: [
-          { ar: 'رمادي', ar_tts: 'رَمَادِي', en: 'Gray', fr: 'Gris', hex: '#9CA3AF' },
-          { ar: 'ذهبي', ar_tts: 'ذَهَبِي', en: 'Gold', fr: 'Doré', hex: '#EAB308' },
-          { ar: 'فضي', ar_tts: 'فِضِّي', en: 'Silver', fr: 'Argenté', hex: '#CBD5E1' },
-          { ar: 'سماوي', ar_tts: 'سَمَاوِي', en: 'Sky Blue', fr: 'Bleu ciel', hex: '#38BDF8' },
-          { ar: 'بيج', ar_tts: 'بِيج', en: 'Beige', fr: 'Beige', hex: '#E6D5B8' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 4: ألوان زاهية', en: 'Set 4: Vivid Shades', fr: 'Série 4 : Nuances vives' },
-        badge: '🟢🟣🟠',
-        cards: [
-          { ar: 'فيروزي', ar_tts: 'فَيْرُوزِي', en: 'Turquoise', fr: 'Turquoise', hex: '#14B8A6' },
-          { ar: 'ليموني', ar_tts: 'لَيْمُونِي', en: 'Lime', fr: 'Citron vert', hex: '#84CC16' },
-          { ar: 'كحلي', ar_tts: 'كُحْلِي', en: 'Navy', fr: 'Bleu marine', hex: '#1E3A8A' },
-          { ar: 'عنابي', ar_tts: 'عُنَّابِي', en: 'Maroon', fr: 'Bordeaux', hex: '#881337' },
-          { ar: 'مشمشي', ar_tts: 'مِشْمِشِي', en: 'Peach', fr: 'Pêche', hex: '#FDBA74' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'family',
-    title: { ar: 'العائلة', en: 'Family', fr: 'La Famille' },
-    icon: '👨‍👩‍👧‍👦',
-    bg: '#FF9F1C',
-    shadow: '#D97706',
-    sets: [
-      {
-        title: { ar: 'المجموعة 1: عائلتي القريبة', en: 'Set 1: Close Family', fr: 'Série 1 : Famille proche' },
-        badge: '❤️🏠',
-        cards: [
-          { ar: 'أمي', ar_tts: 'أُمِّي', en: 'Mom', fr: 'Maman' },
-          { ar: 'أبي', ar_tts: 'أَبِي', en: 'Dad', fr: 'Papa' },
-          { ar: 'أخي', ar_tts: 'أَخِي', en: 'Brother', fr: 'Frère' },
-          { ar: 'أختي', ar_tts: 'أُخْتِي', en: 'Sister', fr: 'Sœur' },
-          { ar: 'رضيع', ar_tts: 'رَضِيع', en: 'Baby', fr: 'Bébé' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 2: الأجداد', en: 'Set 2: Grandparents', fr: 'Série 2 : Grands-parents' },
-        badge: '👵👴',
-        cards: [
-          { ar: 'جدي', ar_tts: 'جَدِّي', en: 'Grandpa', fr: 'Grand-père' },
-          { ar: 'جدتي', ar_tts: 'جَدَّتِي', en: 'Grandma', fr: 'Grand-mère' },
-          { ar: 'عائلة', ar_tts: 'عَائِلَة', en: 'Family', fr: 'Famille' },
-          { ar: 'أبناء', ar_tts: 'أَبْنَاء', en: 'Children', fr: 'Enfants' },
-          { ar: 'توأم', ar_tts: 'تَوْأَم', en: 'Twins', fr: 'Jumeaux' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 3: الأعمام والأخوال', en: 'Set 3: Aunts & Uncles', fr: 'Série 3 : Oncles et tantes' },
-        badge: '👨‍👩‍👦',
-        cards: [
-          { ar: 'عمي', ar_tts: 'عَمِّي', en: 'Uncle', fr: 'Oncle' },
-          { ar: 'عمتي', ar_tts: 'عَمَّتِي', en: 'Aunt', fr: 'Tante' },
-          { ar: 'خالي', ar_tts: 'خَالِي', en: 'Maternal Uncle', fr: 'Tonton' },
-          { ar: 'خالتي', ar_tts: 'خَالَتِي', en: 'Maternal Aunt', fr: 'Tata' },
-          { ar: 'أقارب', ar_tts: 'أَقَارِب', en: 'Relatives', fr: 'Proches' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 4: حول العائلة', en: 'Set 4: Family Life', fr: 'Série 4 : Vie de famille' },
-        badge: '🎈🎁',
-        cards: [
-          { ar: 'طفل', ar_tts: 'طِفْل', en: 'Boy', fr: 'Garçon' },
-          { ar: 'بنت', ar_tts: 'بِنْت', en: 'Girl', fr: 'Fille' },
-          { ar: 'صديق', ar_tts: 'صَدِيق', en: 'Friend', fr: 'Ami' },
-          { ar: 'جار', ar_tts: 'جَار', en: 'Neighbor', fr: 'Voisin' },
-          { ar: 'حب', ar_tts: 'حُبّ', en: 'Love', fr: 'Amour' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'fruits',
-    title: { ar: 'الفواكه والخضر', en: 'Fruits & Veggies', fr: 'Fruits et Légumes' },
-    icon: '🍎',
-    bg: '#06D6A0',
-    shadow: '#059669',
-    sets: [
-      {
-        title: { ar: 'المجموعة 1: فواكه لذيذة', en: 'Set 1: Yummy Fruits', fr: 'Série 1 : Fruits délicieux' },
-        badge: '🍌🍓🍇',
-        cards: [
-          { ar: 'تفاحة', ar_tts: 'تُفَّاحَة', en: 'Apple', fr: 'Pomme' },
-          { ar: 'موزة', ar_tts: 'مَوْزَة', en: 'Banana', fr: 'Banane' },
-          { ar: 'برتقالة', ar_tts: 'بُرْتُقَالَة', en: 'Orange', fr: 'Orange' },
-          { ar: 'عنب', ar_tts: 'عِنَب', en: 'Grapes', fr: 'Raisin' },
-          { ar: 'فراولة', ar_tts: 'فَرَاوِلَة', en: 'Strawberry', fr: 'Fraise' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 2: فواكه الصيف', en: 'Set 2: Summer Fruits', fr: 'Série 2 : Fruits d’été' },
-        badge: '🍉🍑🍒',
-        cards: [
-          { ar: 'بطيخ', ar_tts: 'بِطِّيخ', en: 'Watermelon', fr: 'Pastèque' },
-          { ar: 'خوخ', ar_tts: 'خَوْخ', en: 'Peach', fr: 'Pêche' },
-          { ar: 'كرز', ar_tts: 'كَرَز', en: 'Cherry', fr: 'Cerise' },
-          { ar: 'إجاص', ar_tts: 'إِجَّاص', en: 'Pear', fr: 'Poire' },
-          { ar: 'تمر', ar_tts: 'تَمْر', en: 'Dates', fr: 'Dattes' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 3: خضروات طازجة', en: 'Set 3: Fresh Veggies', fr: 'Série 3 : Légumes frais' },
-        badge: '🥕🍅🥒',
-        cards: [
-          { ar: 'جزر', ar_tts: 'جَزَر', en: 'Carrot', fr: 'Carotte' },
-          { ar: 'طماطم', ar_tts: 'طَمَاطِم', en: 'Tomato', fr: 'Tomate' },
-          { ar: 'خيار', ar_tts: 'خِيَار', en: 'Cucumber', fr: 'Concombre' },
-          { ar: 'بطاطا', ar_tts: 'بَطَاطَا', en: 'Potato', fr: 'Pomme de terre' },
-          { ar: 'بصل', ar_tts: 'بَصَل', en: 'Onion', fr: 'Oignon' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 4: فواكه وخضر متنوعة', en: 'Set 4: Garden Harvest', fr: 'Série 4 : Récolte du jardin' },
-        badge: '🍋🍍🥦',
-        cards: [
-          { ar: 'ليمون', ar_tts: 'لَيْمُون', en: 'Lemon', fr: 'Citron' },
-          { ar: 'أناناس', ar_tts: 'أَنَانَاس', en: 'Pineapple', fr: 'Ananas' },
-          { ar: 'رمان', ar_tts: 'رُمَّان', en: 'Pomegranate', fr: 'Grenade' },
-          { ar: 'تين', ar_tts: 'تِين', en: 'Fig', fr: 'Figue' },
-          { ar: 'فلفل', ar_tts: 'فُلْفُل', en: 'Pepper', fr: 'Poivron' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'body',
-    title: { ar: 'جسمي', en: 'My Body', fr: 'Mon Corps' },
-    icon: '🖐️',
-    bg: '#118AB2',
-    shadow: '#075985',
-    sets: [
-      {
-        title: { ar: 'المجموعة 1: الوجه', en: 'Set 1: Face', fr: 'Série 1 : Le Visage' },
-        badge: '👀👃👄',
-        cards: [
-          { ar: 'عين', ar_tts: 'عَيْن', en: 'Eye', fr: 'Œil' },
-          { ar: 'أنف', ar_tts: 'أَنْف', en: 'Nose', fr: 'Nez' },
-          { ar: 'فم', ar_tts: 'فَم', en: 'Mouth', fr: 'Bouche' },
-          { ar: 'أذن', ar_tts: 'أُذُن', en: 'Ear', fr: 'Oreille' },
-          { ar: 'شعر', ar_tts: 'شَعْر', en: 'Hair', fr: 'Cheveux' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 2: الأطراف', en: 'Set 2: Limbs', fr: 'Série 2 : Les Membres' },
-        badge: '🦶💪',
-        cards: [
-          { ar: 'يد', ar_tts: 'يَد', en: 'Hand', fr: 'Main' },
-          { ar: 'قدم', ar_tts: 'قَدَم', en: 'Foot', fr: 'Pied' },
-          { ar: 'ذراع', ar_tts: 'ذِرَاع', en: 'Arm', fr: 'Bras' },
-          { ar: 'ساق', ar_tts: 'سَاق', en: 'Leg', fr: 'Jambe' },
-          { ar: 'أصابع', ar_tts: 'أَصَابِع', en: 'Fingers', fr: 'Doigts' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 3: الرأس والأسنان', en: 'Set 3: Head & Smile', fr: 'Série 3 : Tête et Sourire' },
-        badge: '😁🧠',
-        cards: [
-          { ar: 'رأس', ar_tts: 'رَأْس', en: 'Head', fr: 'Tête' },
-          { ar: 'أسنان', ar_tts: 'أَسْنَان', en: 'Teeth', fr: 'Dents' },
-          { ar: 'لسان', ar_tts: 'لِسَان', en: 'Tongue', fr: 'Langue' },
-          { ar: 'خد', ar_tts: 'خَدّ', en: 'Cheek', fr: 'Joue' },
-          { ar: 'رقبة', ar_tts: 'رَقَبَة', en: 'Neck', fr: 'Cou' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 4: أعضاء الجسم', en: 'Set 4: Body Parts', fr: 'Série 4 : Parties du corps' },
-        badge: '❤️🫁',
-        cards: [
-          { ar: 'قلب', ar_tts: 'قَلْب', en: 'Heart', fr: 'Cœur' },
-          { ar: 'بطن', ar_tts: 'بَطْن', en: 'Belly', fr: 'Ventre' },
-          { ar: 'ظهر', ar_tts: 'ظَهْر', en: 'Back', fr: 'Dos' },
-          { ar: 'كتف', ar_tts: 'كَتِف', en: 'Shoulder', fr: 'Épaule' },
-          { ar: 'ركبة', ar_tts: 'رُكْبَة', en: 'Knee', fr: 'Genou' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'shapes',
-    title: { ar: 'الأشكال والأرقام', en: 'Shapes & Numbers', fr: 'Formes et Chiffres' },
-    icon: '⭐',
-    bg: '#8338EC',
-    shadow: '#5B21B6',
-    sets: [
-      {
-        title: { ar: 'المجموعة 1: الأشكال الهندسية', en: 'Set 1: Basic Shapes', fr: 'Série 1 : Formes simples' },
-        badge: '🔴🟦🔺',
-        cards: [
-          { ar: 'دائرة', ar_tts: 'دَائِرَة', en: 'Circle', fr: 'Cercle' },
-          { ar: 'مربع', ar_tts: 'مُرَبَّع', en: 'Square', fr: 'Carré' },
-          { ar: 'مثلث', ar_tts: 'مُثَلَّث', en: 'Triangle', fr: 'Triangle' },
-          { ar: 'مستطيل', ar_tts: 'مُسْتَطِيل', en: 'Rectangle', fr: 'Rectangle' },
-          { ar: 'نجمة', ar_tts: 'نَجْمَة', en: 'Star', fr: 'Étoile' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 2: أشكال إضافية', en: 'Set 2: More Shapes', fr: 'Série 2 : Autres formes' },
-        badge: '🔶🤍🌙',
-        cards: [
-          { ar: 'بيضاوي', ar_tts: 'بَيْضَاوِي', en: 'Oval', fr: 'Ovale' },
-          { ar: 'معين', ar_tts: 'مَعِين', en: 'Diamond', fr: 'Losange' },
-          { ar: 'هلال', ar_tts: 'هِلَال', en: 'Crescent', fr: 'Croissant' },
-          { ar: 'مكعب', ar_tts: 'مُكَعَّب', en: 'Cube', fr: 'Cube' },
-          { ar: 'كرة', ar_tts: 'كُرَة', en: 'Sphere', fr: 'Sphère' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 3: الأرقام 1 إلى 5', en: 'Set 3: Numbers 1 to 5', fr: 'Série 3 : Chiffres 1 à 5' },
-        badge: '1️⃣2️⃣3️⃣',
-        cards: [
-          { ar: 'واحد', ar_tts: 'وَاحِد', en: 'One', fr: 'Un' },
-          { ar: 'اثنان', ar_tts: 'اِثْنَان', en: 'Two', fr: 'Deux' },
-          { ar: 'ثلاثة', ar_tts: 'ثَلَاثَة', en: 'Three', fr: 'Trois' },
-          { ar: 'أربعة', ar_tts: 'أَرْبَعَة', en: 'Four', fr: 'Quatre' },
-          { ar: 'خمسة', ar_tts: 'خَمْسَة', en: 'Five', fr: 'Cinq' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 4: الأرقام 6 إلى 10', en: 'Set 4: Numbers 6 to 10', fr: 'Série 4 : Chiffres 6 à 10' },
-        badge: '6️⃣7️⃣🔟',
-        cards: [
-          { ar: 'ستة', ar_tts: 'سِتَّة', en: 'Six', fr: 'Six' },
-          { ar: 'سبعة', ar_tts: 'سَبْعَة', en: 'Seven', fr: 'Sept' },
-          { ar: 'ثمانية', ar_tts: 'ثَمَانِيَة', en: 'Eight', fr: 'Huit' },
-          { ar: 'تسعة', ar_tts: 'تِسْعَة', en: 'Nine', fr: 'Neuf' },
-          { ar: 'عشرة', ar_tts: 'عَشَرَة', en: 'Ten', fr: 'Dix' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'home',
-    title: { ar: 'بيتي وأشيائي', en: 'Home & Food', fr: 'Maison et Repas' },
-    icon: '🏠',
-    bg: '#EF476F',
-    shadow: '#BE123C',
-    sets: [
-      {
-        title: { ar: 'المجموعة 1: أثاث البيت', en: 'Set 1: Furniture', fr: 'Série 1 : Les Meubles' },
-        badge: '🛏️🪑🚪',
-        cards: [
-          { ar: 'باب', ar_tts: 'بَاب', en: 'Door', fr: 'Porte' },
-          { ar: 'نافذة', ar_tts: 'نَافِذَة', en: 'Window', fr: 'Fenêtre' },
-          { ar: 'سرير', ar_tts: 'سَرِير', en: 'Bed', fr: 'Lit' },
-          { ar: 'طاولة', ar_tts: 'طَاوِلَة', en: 'Table', fr: 'Table' },
-          { ar: 'كرسي', ar_tts: 'كُرْسِيّ', en: 'Chair', fr: 'Chaise' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 2: الطعام والشراب', en: 'Set 2: Food & Drink', fr: 'Série 2 : Nourriture' },
-        badge: '🥛🍞🍯',
-        cards: [
-          { ar: 'ماء', ar_tts: 'مَاء', en: 'Water', fr: 'Eau' },
-          { ar: 'حليب', ar_tts: 'حَلِيب', en: 'Milk', fr: 'Lait' },
-          { ar: 'خبز', ar_tts: 'خُبْز', en: 'Bread', fr: 'Pain' },
-          { ar: 'عسل', ar_tts: 'عَسَل', en: 'Honey', fr: 'Miel' },
-          { ar: 'جبن', ar_tts: 'جُبْن', en: 'Cheese', fr: 'Fromage' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 3: أدوات المطبخ', en: 'Set 3: Kitchen Items', fr: 'Série 3 : La Cuisine' },
-        badge: '🥄🍽️🥤',
-        cards: [
-          { ar: 'ملعقة', ar_tts: 'مِلْعَقَة', en: 'Spoon', fr: 'Cuillère' },
-          { ar: 'شوكة', ar_tts: 'شَوْكَة', en: 'Fork', fr: 'Fourchette' },
-          { ar: 'صحن', ar_tts: 'صَحْن', en: 'Plate', fr: 'Assiette' },
-          { ar: 'كوب', ar_tts: 'كُوب', en: 'Cup', fr: 'Verre' },
-          { ar: 'إبريق', ar_tts: 'إِبْرِيق', en: 'Pitcher', fr: 'Pichet' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 4: أدواتي المدرسية', en: 'Set 4: School Tools', fr: 'Série 4 : Fournitures' },
-        badge: '📚✏️🎒',
-        cards: [
-          { ar: 'كتاب', ar_tts: 'كِتَاب', en: 'Book', fr: 'Livre' },
-          { ar: 'قلم', ar_tts: 'قَلَم', en: 'Pen', fr: 'Stylo' },
-          { ar: 'دفتر', ar_tts: 'دَفْتَر', en: 'Notebook', fr: 'Cahier' },
-          { ar: 'حقيبة', ar_tts: 'حَقِيبَة', en: 'Bag', fr: 'Cartable' },
-          { ar: 'ممحاة', ar_tts: 'مِمْحَاة', en: 'Eraser', fr: 'Gomme' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'nature',
-    title: { ar: 'الطبيعة والسيارات', en: 'Nature & Vehicles', fr: 'Nature et Véhicules' },
-    icon: '🚀',
-    bg: '#3B82F6',
-    shadow: '#1D4ED8',
-    sets: [
-      {
-        title: { ar: 'المجموعة 1: السماء والكون', en: 'Set 1: Sky & Space', fr: 'Série 1 : Ciel et Espace' },
-        badge: '☀️🌙⭐',
-        cards: [
-          { ar: 'شمس', ar_tts: 'شَمْس', en: 'Sun', fr: 'Soleil' },
-          { ar: 'قمر', ar_tts: 'قَمَر', en: 'Moon', fr: 'Lune' },
-          { ar: 'سماء', ar_tts: 'سَمَاء', en: 'Sky', fr: 'Ciel' },
-          { ar: 'سحابة', ar_tts: 'سَحَابَة', en: 'Cloud', fr: 'Nuage' },
-          { ar: 'مطر', ar_tts: 'مَطَر', en: 'Rain', fr: 'Pluie' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 2: الأرض والطبيعة', en: 'Set 2: Earth & Nature', fr: 'Série 2 : Terre et Nature' },
-        badge: '🌊🌳⛰️',
-        cards: [
-          { ar: 'بحر', ar_tts: 'بَحْر', en: 'Sea', fr: 'Mer' },
-          { ar: 'شجرة', ar_tts: 'شَجَرَة', en: 'Tree', fr: 'Arbre' },
-          { ar: 'زهرة', ar_tts: 'زَهْرَة', en: 'Flower', fr: 'Fleur' },
-          { ar: 'جبل', ar_tts: 'جَبَل', en: 'Mountain', fr: 'Montagne' },
-          { ar: 'نهر', ar_tts: 'نَهْر', en: 'River', fr: 'Rivière' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 3: وسائل النقل', en: 'Set 3: Transport', fr: 'Série 3 : Transports' },
-        badge: '🚗✈️🚂',
-        cards: [
-          { ar: 'سيارة', ar_tts: 'سَيَّارَة', en: 'Car', fr: 'Voiture' },
-          { ar: 'طائرة', ar_tts: 'طَائِرَة', en: 'Airplane', fr: 'Avion' },
-          { ar: 'قطار', ar_tts: 'قِطَار', en: 'Train', fr: 'Train' },
-          { ar: 'سفينة', ar_tts: 'سَفِينَة', en: 'Ship', fr: 'Bateau' },
-          { ar: 'دراجة', ar_tts: 'دَرَّاجَة', en: 'Bicycle', fr: 'Vélo' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 4: مركبات سريعة', en: 'Set 4: Fast Vehicles', fr: 'Série 4 : Véhicules' },
-        badge: '🚌🚒🚀',
-        cards: [
-          { ar: 'حافلة', ar_tts: 'حَافِلَة', en: 'Bus', fr: 'Bus' },
-          { ar: 'شاحنة', ar_tts: 'شَاحِنَة', en: 'Truck', fr: 'Camion' },
-          { ar: 'صاروخ', ar_tts: 'صَارُوخ', en: 'Rocket', fr: 'Fusée' },
-          { ar: 'قارب', ar_tts: 'قَارِب', en: 'Boat', fr: 'Barque' },
-          { ar: 'مروحية', ar_tts: 'مِرْوَحِيَّة', en: 'Helicopter', fr: 'Hélicoptère' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'actions',
-    title: { ar: 'أفعالي وملابسي', en: 'Actions & Clothes', fr: 'Actions et Vêtements' },
-    icon: '⚡',
-    bg: '#10B981',
-    shadow: '#047857',
-    sets: [
-      {
-        title: { ar: 'المجموعة 1: أفعالي اليومية', en: 'Set 1: Daily Actions', fr: 'Série 1 : Actions du jour' },
-        badge: '📖🏃‍♂️😴',
-        cards: [
-          { ar: 'يأكل', ar_tts: 'يَأْكُل', en: 'Eat', fr: 'Manger' },
-          { ar: 'يشرب', ar_tts: 'يَشْرَب', en: 'Drink', fr: 'Boire' },
-          { ar: 'ينام', ar_tts: 'يَنَام', en: 'Sleep', fr: 'Dormir' },
-          { ar: 'يجري', ar_tts: 'يَجْرِي', en: 'Run', fr: 'Courir' },
-          { ar: 'يقرأ', ar_tts: 'يَقْرَأ', en: 'Read', fr: 'Lire' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 2: أفعال ممتعة', en: 'Set 2: Fun Actions', fr: 'Série 2 : Actions amusantes' },
-        badge: '🎨✍️🚶',
-        cards: [
-          { ar: 'يكتب', ar_tts: 'يَكْتُب', en: 'Write', fr: 'Écrire' },
-          { ar: 'يرسم', ar_tts: 'يَرْسُم', en: 'Draw', fr: 'Dessiner' },
-          { ar: 'يمشي', ar_tts: 'يَمْشِي', en: 'Walk', fr: 'Marcher' },
-          { ar: 'يقفز', ar_tts: 'يَقْفِز', en: 'Jump', fr: 'Sauter' },
-          { ar: 'يضحك', ar_tts: 'يَضْحَك', en: 'Laugh', fr: 'Rire' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 3: ملابسي', en: 'Set 3: My Clothes', fr: 'Série 3 : Mes vêtements' },
-        badge: '👕👖👟',
-        cards: [
-          { ar: 'قميص', ar_tts: 'قَمِيص', en: 'Shirt', fr: 'Chemise' },
-          { ar: 'سروال', ar_tts: 'سِرْوَال', en: 'Pants', fr: 'Pantalon' },
-          { ar: 'حذاء', ar_tts: 'حِذَاء', en: 'Shoes', fr: 'Chaussures' },
-          { ar: 'قبعة', ar_tts: 'قُبَّعَة', en: 'Hat', fr: 'Chapeau' },
-          { ar: 'معطف', ar_tts: 'مِعْطَف', en: 'Coat', fr: 'Manteau' }
-        ]
-      },
-      {
-        title: { ar: 'المجموعة 4: ملابس الشتاء والصيف', en: 'Set 4: Seasonal Wear', fr: 'Série 4 : Tenues' },
-        badge: '🧦🧣🧤',
-        cards: [
-          { ar: 'جوارب', ar_tts: 'جَوَارِب', en: 'Socks', fr: 'Chaussettes' },
-          { ar: 'وشاح', ar_tts: 'وِشَاح', en: 'Scarf', fr: 'Écharpe' },
-          { ar: 'قفازات', ar_tts: 'قُفَّازَات', en: 'Gloves', fr: 'Gants' },
-          { ar: 'فستان', ar_tts: 'فُسْتَان', en: 'Dress', fr: 'Robe' },
-          { ar: 'نظارة', ar_tts: 'نَظَّارَة', en: 'Glasses', fr: 'Lunettes' }
-        ]
-      }
-    ]
-  }
-];
-
-let currentLang = 'ar';
-let speedMs = 1500;
-let showSwatch = false;
-let currentDomain = null;
-let currentCards = [];
-let flashTimer = null;
-let stars = parseInt(localStorage.getItem('gd_kid_stars') || '0', 10);
-let availableVoices = [];
-
-// Preload and cache voices for accurate Arabic/English/French pronunciation
-function loadVoices() {
-  if ('speechSynthesis' in window) {
-    availableVoices = window.speechSynthesis.getVoices();
-  }
-}
-if ('speechSynthesis' in window) {
-  loadVoices();
-  window.speechSynthesis.onvoiceschanged = loadVoices;
-}
-
-function getBestVoice(lang) {
-  if (!availableVoices.length) loadVoices();
-  if (lang === 'ar') {
-    // Prefer standard/Saudi/Egyptian/Google/Microsoft Arabic voices in order of clarity
-    return (
-      availableVoices.find(v => v.lang.toLowerCase().includes('ar-sa') && v.name.includes('Google')) ||
-      availableVoices.find(v => v.lang.toLowerCase().includes('ar-sa')) ||
-      availableVoices.find(v => v.lang.toLowerCase().includes('ar-eg')) ||
-      availableVoices.find(v => v.lang.toLowerCase().startsWith('ar'))
-    );
-  }
-  if (lang === 'fr') {
-    return (
-      availableVoices.find(v => v.lang.toLowerCase().includes('fr-fr') && v.name.includes('Google')) ||
-      availableVoices.find(v => v.lang.toLowerCase().includes('fr-fr')) ||
-      availableVoices.find(v => v.lang.toLowerCase().startsWith('fr'))
-    );
-  }
-  return (
-    availableVoices.find(v => v.lang.toLowerCase().includes('en-us') && v.name.includes('Google')) ||
-    availableVoices.find(v => v.lang.toLowerCase().includes('en-us')) ||
-    availableVoices.find(v => v.lang.toLowerCase().startsWith('en'))
-  );
-}
-
-function speak(textToSpeak, lang) {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(textToSpeak);
-  const voice = getBestVoice(lang);
-  if (voice) {
-    u.voice = voice;
-    u.lang = voice.lang;
-  } else {
-    u.lang = lang === 'ar' ? 'ar-SA' : (lang === 'fr' ? 'fr-FR' : 'en-US');
-  }
-  u.rate = lang === 'ar' ? 0.88 : 0.95; // Slightly slower for crisp Arabic pronunciation
-  u.pitch = 1.05;
-  window.speechSynthesis.speak(u);
-}
-
-function testArabicVoice() {
-  const sample = currentLang === 'ar' ? 'أَهْلاً بِكَ يَا بَطَل' : (currentLang === 'fr' ? 'Bonjour champion !' : 'Hello champion!');
-  speak(sample, currentLang);
-}
-
-function getAllDomains() {
-  const customSets = JSON.parse(localStorage.getItem('gd_kid_custom') || '[]');
-  if (customSets.length === 0) return DOMAINS;
-  return [
-    ...DOMAINS,
-    {
-      id: 'custom',
-      title: { ar: 'مجموعاتي الخاصة', en: 'My Custom Sets', fr: 'Mes séries' },
-      icon: '💖',
-      bg: '#F59E0B',
-      shadow: '#B45309',
-      sets: customSets.map(s => ({
-        title: { ar: s.title, en: s.title, fr: s.title },
-        badge: s.badge,
-        cards: s.cards
-      }))
-    }
-  ];
-}
-
-function updateInterfaceLanguage() {
-  const t = UI_TEXT[currentLang];
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = t.dir;
-
-  document.getElementById('mainScreenTitle').textContent = t.chooseDomain;
-  document.getElementById('backHomeBtn').textContent = t.allDomains;
-  document.getElementById('parentToggleBtn').textContent = t.parentSettings;
-  document.getElementById('lblSpeed').textContent = t.speedLabel;
-  document.getElementById('sp1000').textContent = t.s1;
-  document.getElementById('sp1500').textContent = t.s15;
-  document.getElementById('sp2200').textContent = t.s22;
-  document.getElementById('lblSwatch').textContent = t.swatchLabel;
-  document.getElementById('swatchBtn').textContent = showSwatch ? t.swatchOn : t.swatchOff;
-  document.getElementById('lblVoiceTest').textContent = t.voiceTestLabel;
-  document.getElementById('testVoiceBtn').textContent = t.voiceTestBtn;
-  document.getElementById('lblAddSummary').textContent = t.addSummary;
-  document.getElementById('btnSaveCustom').textContent = t.saveCustomBtn;
-  document.getElementById('celebTitle').textContent = t.celebTitle;
-  document.getElementById('replayBtn').textContent = t.replayBtn;
-  document.getElementById('exitCelebBtn').textContent = t.backSetsBtn;
-
-  if (document.getElementById('setsScreen').style.display === 'block' && currentDomain) {
-    openDomain(currentDomain);
-  } else {
-    renderDomains();
-  }
-}
-
-function init() {
-  document.getElementById('starCount').textContent = stars;
-  updateInterfaceLanguage();
-}
-
-function renderDomains() {
-  const grid = document.getElementById('domainsGrid');
-  const t = UI_TEXT[currentLang];
-  grid.innerHTML = '';
-  getAllDomains().forEach(dom => {
-    const domName = dom.title[currentLang] || dom.title.ar;
-    const card = document.createElement('div');
-    card.className = 'domain-card';
-    card.style.background = dom.bg;
-    card.style.boxShadow = `0 7px 0 ${dom.shadow}`;
-    card.onclick = () => openDomain(dom);
-    card.innerHTML = `
-      <div class="domain-icon">${dom.icon}</div>
-      <div class="domain-name">${domName}</div>
-      <div class="domain-sub">${t.setsCount(dom.sets.length)}</div>
-    `;
-    grid.appendChild(card);
-  });
-}
-
-function openDomain(dom) {
-  currentDomain = dom;
-  const t = UI_TEXT[currentLang];
-  const domName = dom.title[currentLang] || dom.title.ar;
-  document.getElementById('domainsScreen').style.display = 'none';
-  document.getElementById('setsScreen').style.display = 'block';
-  document.getElementById('selectedDomainTitle').textContent = `${dom.icon} ${domName}`;
-
-  const setsGrid = document.getElementById('setsGrid');
-  setsGrid.innerHTML = '';
-  dom.sets.forEach(set => {
-    const setName = typeof set.title === 'object' ? (set.title[currentLang] || set.title.ar) : set.title;
-    const sc = document.createElement('div');
-    sc.className = 'set-card';
-    sc.onclick = () => startFlashSession(set.cards);
-    sc.innerHTML = `
-      <div class="set-badge">${set.badge || '🌟'}</div>
-      <div class="set-title">${setName}</div>
-      <div class="play-pill">${t.startCards}</div>
-    `;
-    setsGrid.appendChild(sc);
-  });
-}
-
-function goHome() {
-  currentDomain = null;
-  document.getElementById('setsScreen').style.display = 'none';
-  document.getElementById('domainsScreen').style.display = 'block';
-  renderDomains();
-}
-
-function setLang(lang) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-pill').forEach(p => {
-    p.classList.toggle('active', p.dataset.lang === lang);
-  });
-  updateInterfaceLanguage();
-}
-
-function setSpeed(ms) {
-  speedMs = ms;
-  document.querySelectorAll('.speed-chip[data-ms]').forEach(c => {
-    c.classList.toggle('active', parseInt(c.dataset.ms, 10) === ms);
-  });
-}
-
-function toggleSwatch() {
-  showSwatch = !showSwatch;
-  const t = UI_TEXT[currentLang];
-  const btn = document.getElementById('swatchBtn');
-  btn.textContent = showSwatch ? t.swatchOn : t.swatchOff;
-  btn.classList.toggle('active', showSwatch);
-}
-
-function toggleParentPanel() {
-  document.getElementById('parentPanel').classList.toggle('open');
-}
-
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function startFlashSession(cards) {
-  clearTimeout(flashTimer);
-  currentCards = shuffle(cards);
-
-  const stage = document.getElementById('flashStage');
-  const wordCont = document.getElementById('wordContainer');
-  const celeb = document.getElementById('celebrationBox');
-  const dots = document.getElementById('flashDots');
-
-  stage.classList.add('active');
-  wordCont.style.display = 'flex';
-  celeb.style.display = 'none';
-
-  dots.innerHTML = currentCards.map((_, i) => `<div class="f-dot" id="fd_${i}"></div>`).join('');
-
-  let idx = 0;
-  function nextCard() {
-    if (idx >= currentCards.length) {
-      finishFlash();
-      return;
-    }
-    const card = currentCards[idx];
-    // Display clean word on card, but speak vocalized Arabic (`ar_tts`) for 100% accurate pronunciation!
-    const displayWord = card[currentLang] || card.ar;
-    const spokenWord = (currentLang === 'ar' && card.ar_tts) ? card.ar_tts : displayWord;
-
-    const wordEl = document.getElementById('domanWord');
-    const sqEl = document.getElementById('domanColorSquare');
-
-    wordEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-    wordEl.textContent = displayWord;
-
-    if (showSwatch && card.hex) {
-      sqEl.style.display = 'block';
-      sqEl.style.backgroundColor = card.hex;
-    } else {
-      sqEl.style.display = 'none';
-    }
-
-    document.getElementById(`fd_${idx}`).classList.add('active');
-    speak(spokenWord, currentLang);
-
-    idx++;
-    flashTimer = setTimeout(nextCard, speedMs);
+    place-items: center;
+    font-size: 9.5rem;
+    background: #FFFDF7;
+    border: 5px solid #FDE68A;
+    box-shadow: 0 12px 0 #F59E0B;
   }
 
-  document.getElementById('domanWord').textContent = '';
-  document.getElementById('domanColorSquare').style.display = 'none';
-  flashTimer = setTimeout(nextCard, 350);
-}
-
-function finishFlash() {
-  document.getElementById('wordContainer').style.display = 'none';
-  document.getElementById('celebrationBox').style.display = 'flex';
-  stars += 1;
-  localStorage.setItem('gd_kid_stars', stars);
-  document.getElementById('starCount').textContent = stars;
-}
-
-function replayShuffled() {
-  startFlashSession(currentCards);
-}
-
-function exitFlash() {
-  clearTimeout(flashTimer);
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  document.getElementById('flashStage').classList.remove('active');
-}
-
-function addCustomSet() {
-  const title = document.getElementById('cDeckTitle').value.trim();
-  if (!title) { alert('يرجى إدخال اسم المجموعة / Please enter set name'); return; }
-  const cards = [];
-  for (let i = 1; i <= 5; i++) {
-    const ar = document.getElementById(`cw${i}_ar`).value.trim();
-    const en = document.getElementById(`cw${i}_en`).value.trim();
-    const fr = document.getElementById(`cw${i}_fr`).value.trim();
-    if (ar || en || fr) {
-      cards.push({ ar: ar || en || fr, ar_tts: ar || en || fr, en: en || ar || fr, fr: fr || en || ar });
-    }
-  }
-  if (cards.length === 0) { alert('أدخلي كلمة واحدة على الأقل / Enter at least one word'); return; }
-
-  const existing = JSON.parse(localStorage.getItem('gd_kid_custom') || '[]');
-  existing.push({ title, badge: '💖⭐', cards });
-  localStorage.setItem('gd_kid_custom', JSON.stringify(existing));
-
-  document.getElementById('cDeckTitle').value = '';
-  for (let i = 1; i <= 5; i++) {
-    document.getElementById(`cw${i}_ar`).value = '';
-    document.getElementById(`cw${i}_en`).value = '';
-    document.getElementById(`cw${i}_fr`).value = '';
-  }
-  renderDomains();
-  alert('تم الحفظ! / Saved!');
-}
-
-init();
-</script>
-</body>
-</html>
+  .color-swatch {
+    width: 
